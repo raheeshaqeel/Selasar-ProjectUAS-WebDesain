@@ -8,22 +8,22 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="profil_style.css" />
   </head>
 
   <body>
     <aside class="sidebar">
-      <img src="img/logo_selasar.png" alt="Logo" />
-      <a href="#"><img src="img/beranda.png" alt="Pengaturan" width="30" /></a>
+      <img src="img/logo_selasar.svg" alt="Logo" />
+      <a href="#"><img src="img/beranda.svg" alt="Pengaturan" width="30" /></a>
       <a href="#"
-        ><img src="img/artistpage.png" alt="Pengaturan" width="30"
+        ><img src="img/artistpage.svg" alt="Pengaturan" width="30"
       /></a>
-      <a href="#"><img src="img/maps.png" alt="Pengaturan" width="30" /></a>
+      <a href="#"><img src="img/maps.svg" alt="Pengaturan" width="30" /></a>
       <a href="#"
-        ><img src="img/komunitas.png" alt="Pengaturan" width="30"
+        ><img src="img/komunitas.svg" alt="Pengaturan" width="30"
       /></a>
-      <a href="#"><img src="img/notif.png" alt="Pengaturan" width="30" /></a>
-      <a href="#"><img src="img/setting.png" alt="Pengaturan" width="30" /></a>
+      <a href="#"><img src="img/notif.svg" alt="Pengaturan" width="30" /></a>
+      <a href="#"><img src="img/setting.svg" alt="Pengaturan" width="30" /></a>
     </aside>
 
     <main>
@@ -48,43 +48,52 @@
       <img src="img/banner.png" alt="Banner" width="100%" />
       <div class="banner-kreator"></div>
 
-      <section class="profil-kreator">
-        <img src="img/profil.png" alt="Foto Profil" width="150" />
-        <div class="profil-info-kreator">
-          <h2>@hanjehanje</h2>
-          <span class="badge-kreator">Kreator</span>
+      <div class="wadah-profil-bawah">
+        <div class="kolom-profil-kiri">
+          <section class="profil-kreator">
+            <img src="img/profil.png" alt="Foto Profil" width="150" />
+            <div class="profil-info-kreator">
+              <h2>@hanjehanje</h2>
+              <span class="badge-kreator">Kreator</span>
+            </div>
+
+            <div class="stats-kreator">
+              <div class="stat">
+                <span class="stat-label">Karya</span>
+                <span class="stat-value">8</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Pengikut</span>
+                <span class="stat-value">3</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Mengikuti</span>
+                <span class="stat-value">200</span>
+              </div>
+            </div>
+
+            <a href="#" class="edit-kreator">Edit Profil</a>
+            <a href="#" class="analitik">Analitik</a>
+            <a href="#" class="Unggah">Unggah</a>
+          </section>
         </div>
 
-        <div class="stats-kreator">
-          <div class="stat">
-            <span class="stat-label">Karya</span>
-            <span class="stat-value">8</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Pengikut</span>
-            <span class="stat-value">3</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Mengikuti</span>
-            <span class="stat-value">200</span>
-          </div>
+        <div class="kolom-profil-kanan">
+          <nav class="profiletabs">
+            <a href="#" class="tab-item active"
+              ><img src="img/postingan.svg" alt="Galeri" width="30"
+            /></a>
+            <a href="#" class="tab-item"
+              ><img src="img/privat.svg" alt="Privat" width="30"
+            /></a>
+            <a href="#" class="tab-item"
+              ><img src="img/disimpan.svg" alt="Tersimpan" width="30"
+            /></a>
+          </nav>
         </div>
+      </div>
 
-        <a href="#" class="edit-kreator">Edit Profil</a>
-        <a href="#" class="analitik">Analitik</a>
-        <a href="#" class="Unggah">Unggah</a>
-        
-      </section>
-
-      <nav>
-        <a href="#"><img src="img/tab-galeri.png" alt="Galeri" width="30" /></a>
-        <a href="#"><img src="img/tab-privat.png" alt="Privat" width="30" /></a>
-        <a href="#"
-          ><img src="img/tab-simpan.png" alt="Tersimpan" width="30"
-        /></a>
-      </nav>
-
-      <section>
+      <div class="karya">
         <img src="img/karya1.png" alt="Karya 1" width="250" />
         <img src="img/karya2.png" alt="Karya 2" width="250" />
         <img src="img/karya3.png" alt="Karya 3" width="250" />
@@ -93,7 +102,7 @@
         <img src="img/karya6.png" alt="Karya 6" width="250" />
         <img src="img/karya7.png" alt="Karya 7" width="250" />
         <img src="img/karya8.png" alt="Karya 8" width="250" />
-      </section>
+      </div>
     </main>
   </body>
 </html>

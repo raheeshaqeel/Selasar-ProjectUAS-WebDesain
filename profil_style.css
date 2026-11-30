@@ -306,3 +306,62 @@ main {
   text-align: center;
   transition: opacity 0.2s ease-in-out;
 }
+
+.profiletabs {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-bottom: 1px solid rgba (255, 255, 255, 0.08);
+}
+
+.profiletabs .tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  text-decoration: none;
+}
+
+.profiletabs .tab-item img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.profiletabs .tab-item:hover img,
+.profiletabs .tab-item.active img {
+  opacity: 1;
+}
+
+.profiletabs .tab-item::after {
+  content: "";
+  display: block;
+  width: 94%;
+  height: 3px;
+  margin-top: 14px;
+  background-color: transparent;
+  border-radius: 2px;
+}
+
+.profiletabs .tab-item.active::after {
+  background-color: #4f46e5;
+}
+
+.wadah-profil-bawah {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.kolom-profil-kiri {
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.kolom-profil-kanan {
+  flex: 1;
+  padding-top: 8px;
+}
