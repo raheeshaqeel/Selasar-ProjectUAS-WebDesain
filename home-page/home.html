@@ -4,23 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beranda Kreator</title>
-  <link rel="stylesheet" href="beranda.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="../aset/css/sidebar.css" />
+  <link rel="stylesheet" href="../aset/css/topbar.css" />
 </head>
 <body class="page-beranda">
+
+    <aside class="sidebar">
+      <img src="../aset/icon-navbar/logo_selasar.png" alt="Logo Selasar" />
+      <a href="home.html" title="Beranda" aria-current="page"><img src="../aset/icon-navbar/homepage.png" alt="Beranda" /></a>
+      <a href="../artist-page/artist-page.html" title="Artist Page"><img src="../aset/icon-navbar/artistpage.png" alt="Artist Page" /></a>
+      <a href="#" title="Peta"><img src="../aset/icon-navbar/maps.png" alt="Peta" /></a>
+      <a href="#" title="Komunitas"><img src="../aset/icon-navbar/komunitas.png" alt="Komunitas" /></a>
+      <a href="#" title="Notifikasi"><img src="../aset/icon-navbar/notif.png" alt="Notifikasi" /></a>
+      <a href="#" title="Pengaturan"><img src="../aset/icon-navbar/setting.png" alt="Pengaturan" /></a>
+    </aside>
+
 
   <main class="container">
     
     <header class="topbar">
-      <form class="search-box">
+      <form class="search-box" role="search">
         <span class="icon-search"></span>
-        <input type="search" placeholder="Cari acara yang ingin kamu kunjungi">
-        <button type="button" class="icon-camera"></button>
-        <button type="button" class="icon-mic"></button>
+        <input type="search" placeholder="Cari acara yang ingin kamu kunjungi" aria-label="Cari acara">
+        <button type="button" class="icon-camera" aria-label="Cari lewat gambar"></button>
+        <button type="button" class="icon-mic" aria-label="Cari lewat suara"></button>
       </form>
 
       <div class="profile-menu">
-        <img src="avatar.jpg" alt="Profil Pengguna" class="avatar is-kreator">
-        <button type="button" class="icon-chevron"></button>
+        <a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html" aria-label="Profil saya">
+          <img src="img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator">
+        </a>
+        <button type="button" class="icon-chevron" aria-label="Menu profil" aria-haspopup="true"></button>
+        <ul class="profile-dropdown">
+          <li><a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html">Profil Saya</a></li>
+          <li><a href="#">Disimpan</a></li>
+          <li><a href="../landing-page/landing-page.html">Keluar</a></li>
+        </ul>
       </div>
     </header>
 
@@ -37,7 +57,7 @@
 
       <a href="detail-event/detail-event.html" class="card-link">
         <article class="card">
-          <img src="event-1.jpg" alt="Festival Kota Tua">
+          <img src="img/event-1.jpg" alt="Festival Kota Tua">
           <div class="card-body">
             <div class="card-header">
               <h2>Festival Kota Tua</h2>
@@ -55,7 +75,7 @@
 
       <a href="detail-event/detail-event.html" class="card-link">
         <article class="card">
-          <img src="event-2.jpg" alt="Menulis dengan Satu Jari">
+          <img src="img/event-2.jpg" alt="Menulis dengan Satu Jari">
           <div class="card-body">
             <div class="card-header">
               <h2>Menulis dengan Satu Jari</h2>
@@ -73,7 +93,7 @@
 
       <a href="detail-event/detail-event.html" class="card-link">
         <article class="card">
-          <img src="event-3.jpg" alt="Talkshow Art Jakarta 2026">
+          <img src="img/event-3.jpg" alt="Talkshow Art Jakarta 2026">
           <div class="card-body">
             <div class="card-header">
               <h2>Talkshow Art Jakarta 2026</h2>
@@ -91,7 +111,7 @@
 
       <a href="detail-event/detail-event.html" class="card-link">
         <article class="card">
-          <img src="event-4.jpg" alt="Beranda Bersama">
+          <img src="img/event-4.jpg" alt="Beranda Bersama">
           <div class="card-body">
             <div class="card-header">
               <h2>Beranda Bersama</h2>
@@ -109,7 +129,7 @@
 
       <a href="detail-event/detail-event.html" class="card-link">
         <article class="card">
-          <img src="event-5.jpg" alt="Comeback Kid + AGLXY Concert">
+          <img src="img/event-5.jpg" alt="Comeback Kid + AGLXY Concert">
           <div class="card-body">
             <div class="card-header">
               <h2>Comeback Kid + AGLXY Concert</h2>
@@ -127,7 +147,7 @@
 
       <a href="detail-event/detail-event.html" class="card-link">
         <article class="card">
-          <img src="event-6.jpg" alt="JAFF Market 2026">
+          <img src="img/event-6.jpg" alt="JAFF Market 2026">
           <div class="card-body">
             <div class="card-header">
               <h2>JAFF Market 2026</h2>
@@ -147,5 +167,6 @@
 
   </main>
 
+  <script src="../aset/js/peran.js"></script>
 </body>
 </html>
