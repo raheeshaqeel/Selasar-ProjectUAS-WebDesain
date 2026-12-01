@@ -107,8 +107,9 @@
 
 .page-detail .event-gallery img {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  height: auto;  
+  max-height: 75vh;
+  object-fit: contain;
   border-radius: 16px;
 }
 
