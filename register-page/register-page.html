@@ -16,14 +16,14 @@
   <div class="auth">
 
     <section class="auth-art">
-      <img src="/register-page/img/foto5.jpeg" alt="Lukisan langit-langit klasik">
+      <img src="img/foto5.jpeg" alt="Lukisan langit-langit klasik">
     </section>
 
     <main class="auth-panel">
       <div class="auth-box">
         <h1 class="wordmark">Selasar</h1>
 
-        <form class="form" action="#" method="post">
+        <form class="form" action="#" method="post" data-next="../sign-in-page/sign-in-page.html">
           <label for="email">Alamat Email</label>
           <input type="email" id="email" name="email" autocomplete="email">
 
@@ -40,16 +40,17 @@
             <input type="checkbox" id="setuju" name="setuju">
             <label for="setuju">
               Saya berusia setidaknya 16 tahun dan menyetujui
-              <a href="ketentuan.html">Ketentuan Penggunaan</a>.
+              <a href="#">Ketentuan Penggunaan</a>.
             </label>
           </div>
 
-          <button class="btn-block" type="submit" href="../sign-in-page/sign-in-page.html">Daftar</button>
+          <button class="btn-block" type="submit">Daftar</button>
         </form>
       </div>
     </main>
 
   </div>
 
+  <script src="../aset/js/form-redirect.js"></script>
 </body>
 </html>

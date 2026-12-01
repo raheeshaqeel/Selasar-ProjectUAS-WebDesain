@@ -1,10 +1,11 @@
 :root {
-    --bg: #ffffff;
-    --surface: #f4f4f5;
-    --line: #e4e4e7;
-    --text: #18181b;
-    --muted: #71717a;
+    --bg: #121212;
+    --surface: #18181b;
+    --line: #2e2e33;
+    --text: #ffffff;
+    --muted: #a1a1aa;
     --radius: 12px;
+    --grad: linear-gradient(90deg, #3C3CDD 0%, #C05E42 100%);
 }
 
 /* ===== Reset & dasar ===== */
@@ -20,7 +21,7 @@ body {
     color: var(--text);
     line-height: 1.5;
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 99px 1fr;
     grid-template-areas:
         "aside main"
         "aside footer";
@@ -28,108 +29,22 @@ body {
     min-height: 100vh;
 }
 
-aside {
-    grid-area: aside;
-    position: sticky; top: 0;
-    height: 100vh;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 32px 0;
-    background: var(--surface);
-    border-right: 1px solid var(--line);
-}
-aside > nav { flex: 1; margin-top: 40px; }
-aside > nav ul {
-    height: 100%;
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
-}
-aside > nav li:last-child { margin-top: auto; }
-aside > nav a {
-    width: 48px; height: 48px; border-radius: 50%;
-    display: grid; place-items: center;
-    transition: background .2s;
-}
-aside > nav a:hover { background: var(--line); }
-aside > nav li:first-child a { background: var(--text); }
-aside > nav li:first-child a img { filter: invert(1); }
-aside img { width: 24px; height: 24px; }
-aside > div img { width: 44px; height: 44px; }
 
-main { grid-area: main; padding: 40px 48px; max-width: 1280px; width: 100%; }
+main { grid-area: main; padding: 24px; max-width: 1200px; width: 100%; margin: 0 auto; }
 
 footer {
     grid-area: footer;
     display: flex; justify-content: space-between; align-items: center;
     flex-wrap: wrap; gap: 12px;
-    margin: 0 48px; padding: 24px 0 32px;
+    margin: 0 24px; padding: 24px 0 32px;
     border-top: 1px solid var(--line);
     font-size: 13px; color: var(--muted);
 }
 footer ul { display: flex; gap: 20px; }
 footer a:hover { color: var(--text); }
 
-/* Header: search + akun */
-main > header { display: flex; align-items: center; gap: 20px; }
-main > header form {
-    flex: 1; display: flex; align-items: center;
-    height: 48px; padding: 0 8px 0 20px;
-    background: var(--surface);
-    border: 1px solid var(--line); border-radius: 999px;
-    transition: border-color .2s, box-shadow .2s;
-}
-main > header form:focus-within { border-color: var(--muted); box-shadow: 0 0 0 4px var(--line); }
-main > header form label {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
-}
-main > header form input {
-    flex: 1; height: 100%; background: none; border: 0; outline: 0; font-size: 15px;
-}
-main > header form input::placeholder { color: var(--muted); }
-main > header form button {
-    width: 36px; height: 36px; border: 0; border-radius: 50%;
-    background: none; cursor: pointer; display: grid; place-items: center;
-}
-main > header form button:hover { background: var(--line); }
-main > header form button img { width: 18px; height: 18px; }
-
-/* Dropdown akun */
-main > header > div { position: relative; }
-main > header > div > a img {
-    width: 48px; height: 48px; border-radius: 50%;
-    object-fit: cover; background: var(--line);
-    border: 2px solid var(--line);
-}
-main > header > div ul {
-    position: absolute; top: calc(100% + 8px); right: 0; z-index: 10;
-    min-width: 180px; padding: 6px;
-    background: var(--bg);
-    border: 1px solid var(--line); border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.08);
-    opacity: 0; visibility: hidden; transform: translateY(-4px);
-    transition: .15s;
-}
-main > header > div:hover ul,
-main > header > div:focus-within ul { opacity: 1; visibility: visible; transform: none; }
-main > header > div li a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
-main > header > div li a:hover { background: var(--surface); }
-
-/* Kategori */
-section[aria-label="Kategori Karya"] { margin-top: 24px; }
-section[aria-label="Kategori Karya"] h2 {
-    font-size: 13px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: .06em; color: var(--muted); margin-bottom: 10px;
-}
-section[aria-label="Kategori Karya"] ul { display: flex; flex-wrap: wrap; gap: 10px; }
-section[aria-label="Kategori Karya"] a {
-    display: inline-block; padding: 6px 18px; font-size: 14px;
-    border: 1px solid var(--line); border-radius: 999px;
-    transition: background .2s, color .2s, border-color .2s;
-}
-section[aria-label="Kategori Karya"] a:hover {
-    background: var(--text); color: var(--bg); border-color: var(--text);
-}
-
 /* Galeri grid */
-section[aria-label="Galeri Karya"] { margin-top: 36px; }
+section[aria-label="Galeri Karya"] { margin-top: 8px; }
 section[aria-label="Galeri Karya"] h2 { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
 section[aria-label="Galeri Karya"] > div {
     display: grid;
@@ -144,7 +59,7 @@ section[aria-label="Galeri Karya"] article {
 }
 section[aria-label="Galeri Karya"] article:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(0,0,0,.08);
+    box-shadow: 0 12px 28px rgba(0,0,0,.5);
 }
 section[aria-label="Galeri Karya"] img {
     width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
@@ -192,7 +107,7 @@ section[aria-label="Detail Karya"] > div button {
     border: 1px solid var(--line); border-radius: 999px;
     transition: background .2s;
 }
-section[aria-label="Detail Karya"] > div button:hover { background: var(--surface); }
+section[aria-label="Detail Karya"] > div button:hover { background: var(--line); }
 section[aria-label="Detail Karya"] > div button img { width: 18px; height: 18px; }
 
 /* Komentar */
@@ -257,7 +172,7 @@ section[aria-label="Karya Lainnya"] a:hover img { transform: scale(1.04); }
 section[aria-label="Navigasi Halaman"] button,
 section[aria-label="Komentar"] form button {
     padding: 12px 32px; border-radius: 999px; cursor: pointer;
-    background: var(--text); color: var(--bg); border: 0;
+    background: var(--grad); color: #fff; border: 0;
     font-size: 14px; font-weight: 600;
     transition: opacity .2s;
 }
@@ -282,23 +197,11 @@ section[aria-label="Komentar"] form button:hover { opacity: .85; }
 @media (max-width: 640px) {
     body {
         grid-template-columns: 1fr;
-        grid-template-areas: "main" "footer" "aside";
-        grid-template-rows: 1fr auto auto;
+        grid-template-areas: "main" "footer";
+        grid-template-rows: 1fr auto;
     }
-    aside {
-        position: sticky; bottom: 0; top: auto; z-index: 20;
-        height: auto; flex-direction: row; padding: 8px 12px;
-        border-right: 0; border-top: 1px solid var(--line);
-    }
-    aside > div { display: none; }
-    aside > nav { margin: 0; width: 100%; }
-    aside > nav ul { flex-direction: row; justify-content: space-around; gap: 0; }
-    aside > nav li:last-child { margin-top: 0; }
 
     main { padding: 20px 16px; }
-    main > header { gap: 12px; }
-    section[aria-label="Kategori Karya"] ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-    section[aria-label="Kategori Karya"] a { white-space: nowrap; }
     section[aria-label="Galeri Karya"] > div { grid-template-columns: 1fr; }
     section[aria-label="Karya Lainnya"] ul { grid-template-columns: repeat(2, 1fr); }
     footer { margin: 0 16px; flex-direction: column; text-align: center; }
