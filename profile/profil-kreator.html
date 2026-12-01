@@ -89,29 +89,58 @@
 
         <div class="kolom-profil-kanan">
           <nav class="profiletabs">
-            <a href="#" class="tab-item active"
-              ><img src="img/postingan.svg" alt="Galeri" width="30"
-            /></a>
-            <a href="#" class="tab-item"
-              ><img src="img/privat.svg" alt="Privat" width="30"
-            /></a>
-            <a href="#" class="tab-item"
-              ><img src="img/disimpan.svg" alt="Tersimpan" width="30"
-            /></a>
+            <a href="#" class="tab-item active" data-target="tab-postingan">
+              <img src="img/postingan.svg" alt="Galeri" width="30" />
+            </a>
+            <a href="#" class="tab-item" data-target="tab-privat">
+              <img src="img/privat.svg" alt="Privat" width="30" />
+            </a>
+            <a href="#" class="tab-item" data-target="tab-disimpan">
+              <img src="img/disimpan.svg" alt="Tersimpan" width="30" />
+            </a>
           </nav>
+
+          <div class="karya active" id="tab-postingan">
+            <div class="karya-item">
+              <img src="img/karya1.png" alt="Karya 1" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya2.png" alt="Karya 2" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya3.png" alt="Karya 3" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya4.png" alt="Karya 4" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya5.png" alt="Karya 5" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya6.png" alt="Karya 6" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya7.png" alt="Karya 7" />
+            </div>
+          </div>
+
+          <div class="karya" id="tab-privat">
+            <div class="karya-item">
+              <img src="img/karya8.png" alt="Karya 1" />
+            </div>
+          </div>
+
+          <div class="karya" id="tab-disimpan">
+            <div class="karya-empty-state">
+              <img src="img/disimpan.svg" alt="Kosong" />
+              <h3>Belum ada karya yang disimpan</h3>
+              <p>Karya kreator lain yang simpan akan muncul disini.</p>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="karya">
-        <img src="img/karya1.png" alt="Karya 1" width="250" />
-        <img src="img/karya2.png" alt="Karya 2" width="250" />
-        <img src="img/karya3.png" alt="Karya 3" width="250" />
-        <img src="img/karya4.png" alt="Karya 4" width="250" />
-        <img src="img/karya5.png" alt="Karya 5" width="250" />
-        <img src="img/karya6.png" alt="Karya 6" width="250" />
-        <img src="img/karya7.png" alt="Karya 7" width="250" />
-        <img src="img/karya8.png" alt="Karya 8" width="250" />
-      </div>
     </main>
+
+    <script src="../aset/js/profil.js"></script>
   </body>
 </html>

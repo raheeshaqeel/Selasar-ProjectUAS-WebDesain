@@ -10,6 +10,7 @@ body {
   color: #fff;
   display: flex;
   min-height: 100vh;
+  overflow-y: scroll;
 }
 
 a {
@@ -24,7 +25,6 @@ ul {
 img {
   display: block;
 }
-
 
 main {
   flex: 1;
@@ -274,7 +274,7 @@ main {
   display: flex;
   flex-direction: row;
   width: 100%;
-  border-bottom: 1px solid rgba (255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .profiletabs .tab-item {
@@ -326,5 +326,61 @@ main {
 
 .kolom-profil-kanan {
   flex: 1;
-  padding-top: 8px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.karya {
+  display: none;
+  column-count: 4;
+  column-gap: 14px;
+  margin-top: 14px;
+  padding-left: 24px;
+  padding-right: 24px;
+  padding-bottom: 24px;
+}
+
+.karya.active {
+  display: block;
+}
+
+.karya-empty-state {
+  column-span: all;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 20px;
+  gap: 8px;
+}
+
+.karya-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.karya-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.karya-item:hover img {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 768px) {
+  .karya {
+    column-count: 2;
+  }
 }
