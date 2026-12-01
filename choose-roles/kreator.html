@@ -6,40 +6,41 @@
     <title>Kreator Selasar</title>
     <link rel="stylesheet" href="kreator.css" />
   </head>
-  <body>
+  <body data-role="kreator">
     <h1>Selamat datang!</h1>
     <h2>Kreator selasar</h2>
     <p>Apa yang menarik bagi anda?</p>
 
     <div select>
-      <button class="role-card" onclick="selectRole(this)">
-        <img src="images/seni_visual.jpg" alt="Placeholder Image" />
+      <button type="button" class="role-card" data-interest="Seni Visual" aria-pressed="false">
+        <img src="images/seni-visual.jpg" alt="Seni Visual" />
         <p>Seni Visual</p>
       </button>
-      <button class="role-card" onclick="selectRole(this)">
-        <img src="images/pertunjukan.jpg" alt="Placeholder Image" />
+      <button type="button" class="role-card" data-interest="Pertunjukan" aria-pressed="false">
+        <img src="images/pertunjukan.jpg" alt="Pertunjukan" />
         <p>Pertunjukan</p>
       </button>
-      <button class="role-card" onclick="selectRole(this)">
-        <img src="images/musik.jpg" alt="Placeholder Image" />
+      <button type="button" class="role-card" data-interest="Musik" aria-pressed="false">
+        <img src="images/musik.jpg" alt="Musik" />
         <p>Musik</p>
       </button>
     </div>
 
     <div select2>
-      <button class="role-card" onclick="selectRole(this)">
-        <img src="images/film_media.jpg" alt="Placeholder Image" />
+      <button type="button" class="role-card" data-interest="Film &amp; Media" aria-pressed="false">
+        <img src="images/film-media.jpg" alt="Film &amp; Media" />
         <p>Film & media</p>
       </button>
-      <button class="role-card" onclick="selectRole(this)">
-        <img src="images/desain.jpg" alt="Placeholder Image" />
+      <button type="button" class="role-card" data-interest="Desain" aria-pressed="false">
+        <img src="images/desain.jpg" alt="Desain" />
         <p>Desain</p>
       </button>
-      <button class="role-card" onclick="selectRole(this)">
-        <img src="images/literasi.jpg" alt="Placeholder Image" />
+      <button type="button" class="role-card" data-interest="Literasi" aria-pressed="false">
+        <img src="images/literasi.jpg" alt="Literasi" />
         <p>Literasi</p>
       </button>
     </div>
-    <button onclick="window.location.href = 'choose_role.html'">Selanjutnya</button>
+    <button type="button" id="nextButton">Selanjutnya</button>
+    <script src="minat.js"></script>
   </body>
 </html>

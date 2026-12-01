@@ -5,8 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detail Acara - Menulis dengan Satu Jari</title>
   <link rel="stylesheet" href="detail-event.css">
+  <link rel="stylesheet" href="../../aset/css/sidebar.css" />
+  <link rel="stylesheet" href="../../aset/css/topbar.css" />
 </head>
 <body class="page-detail">
+
+    <aside class="sidebar">
+      <img src="../../aset/icon-navbar/logo_selasar.png" alt="Logo Selasar" />
+      <a href="../index.html" title="Beranda" aria-current="page"><img src="../../aset/icon-navbar/homepage.png" alt="Beranda" /></a>
+      <a href="../../artist-page/artist-page.html" title="Artist Page"><img src="../../aset/icon-navbar/artistpage.png" alt="Artist Page" /></a>
+      <a href="#" title="Peta"><img src="../../aset/icon-navbar/maps.png" alt="Peta" /></a>
+      <a href="#" title="Komunitas"><img src="../../aset/icon-navbar/komunitas.png" alt="Komunitas" /></a>
+      <a href="#" title="Notifikasi"><img src="../../aset/icon-navbar/notif.png" alt="Notifikasi" /></a>
+      <a href="#" title="Pengaturan"><img src="../../aset/icon-navbar/setting.png" alt="Pengaturan" /></a>
+    </aside>
+
 
   <main class="container">
 
@@ -17,8 +30,15 @@
       </a>
 
       <div class="profile-menu">
-        <img src="avatar.jpg" alt="Profil Pengguna" class="avatar is-kreator">
-        <button type="button" class="icon-chevron"></button>
+        <a href="../../profile/profil-kreator.html" data-profil-link data-profil-warga="../../profile/profil-warga.html" aria-label="Profil saya">
+          <img src="img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator">
+        </a>
+        <button type="button" class="icon-chevron" aria-label="Menu profil" aria-haspopup="true"></button>
+        <ul class="profile-dropdown">
+          <li><a href="../../profile/profil-kreator.html" data-profil-link data-profil-warga="../../profile/profil-warga.html">Profil Saya</a></li>
+          <li><a href="#">Disimpan</a></li>
+          <li><a href="../../landing-page/landing-page.html">Keluar</a></li>
+        </ul>
       </div>
     </header>
 
@@ -32,7 +52,7 @@
         </p>
 
         <div class="event-gallery">
-          <img src="event-2.jpg" alt="Menulis dengan Satu Jari">
+          <img src="img/event-2.jpg" alt="Menulis dengan Satu Jari">
           <div class="carousel-dots">
             <span class="dot active"></span>
             <span class="dot"></span>
@@ -61,5 +81,6 @@
 
   </main>
 
+  <script src="../../aset/js/peran.js"></script>
 </body>
 </html>

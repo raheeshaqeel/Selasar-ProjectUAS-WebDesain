@@ -5,59 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artist Page</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../aset/css/sidebar.css" />
+    <link rel="stylesheet" href="../aset/css/topbar.css" />
 </head>
 <body>
-    <aside>
-        <!-- Logo -->
-        <div>
-            <a href="#"><img src="logo-gradient.png" alt="Artist Page Logo"></a>
-        </div>
-
-        <!-- Navigasi -->
-        <nav>
-            <ul>
-                <li><a href="#beranda" title="Beranda"><img src="icon-home.png" alt="Beranda"></a></li>
-                <li><a href="#karya" title="Karya"><img src="icon-gallery.png" alt="Karya"></a></li>
-                <li><a href="#peta" title="Peta"><img src="icon-map.png" alt="Peta"></a></li>
-                <li><a href="#komunitas" title="Komunitas"><img src="icon-community.png" alt="Komunitas"></a></li>
-                <li><a href="#notifikasi" title="Notifikasi"><img src="icon-bell.png" alt="Notifikasi"></a></li>
-                <li><a href="#pengaturan" title="Pengaturan"><img src="icon-settings.png" alt="Pengaturan"></a></li>
-            </ul>
-        </nav>
+    <aside class="sidebar">
+      <img src="../aset/icon-navbar/logo_selasar.png" alt="Logo Selasar" />
+      <a href="../home-page/index.html" title="Beranda"><img src="../aset/icon-navbar/homepage.png" alt="Beranda" /></a>
+      <a href="artist-page.html" title="Artist Page" aria-current="page"><img src="../aset/icon-navbar/artistpage.png" alt="Artist Page" /></a>
+      <a href="#" title="Peta"><img src="../aset/icon-navbar/maps.png" alt="Peta" /></a>
+      <a href="#" title="Komunitas"><img src="../aset/icon-navbar/komunitas.png" alt="Komunitas" /></a>
+      <a href="#" title="Notifikasi"><img src="../aset/icon-navbar/notif.png" alt="Notifikasi" /></a>
+      <a href="#" title="Pengaturan"><img src="../aset/icon-navbar/setting.png" alt="Pengaturan" /></a>
     </aside>
     <main>
-        <header>
-            <form action="/cari" method="get" role="search">
-                <label for="searchInput">Cari acara yang ingin kamu kunjungi</label>
-                <input type="search" id="searchInput" name="q" placeholder="Cari acara yang ingin kamu kunjungi">
-                <button type="submit"><img src="icon-search.png" alt="Cari"></button>
+        <header class="topbar">
+            <form class="search-box" role="search">
+                <span class="icon-search"></span>
+                <input type="search" name="q" placeholder="Cari acara yang ingin kamu kunjungi" aria-label="Cari acara">
+                <button type="button" class="icon-camera" aria-label="Cari lewat gambar"></button>
+                <button type="button" class="icon-mic" aria-label="Cari lewat suara"></button>
             </form>
-            <div>
-                <a href="#akun">
-                    <img src="avatar-user.png" alt="Avatar Pengguna">
-                </a>
-                <ul>
-                    <li><a href="#profil">Profil Saya</a></li>
-                    <li><a href="#karya-saya">Karya Saya</a></li>
-                    <li><a href="#disimpan">Disimpan</a></li>
-                    <li><a href="#keluar">Keluar</a></li>
-                </ul>
+
+            <div class="profile-menu">
+              <a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html" aria-label="Profil saya">
+                <img src="img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator">
+              </a>
+              <button type="button" class="icon-chevron" aria-label="Menu profil" aria-haspopup="true"></button>
+              <ul class="profile-dropdown">
+                <li><a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html">Profil Saya</a></li>
+                <li><a href="#">Disimpan</a></li>
+                <li><a href="../landing-page/landing-page.html">Keluar</a></li>
+              </ul>
             </div>
         </header>
 
-        <section aria-label="Kategori Karya">
-            <h2>Kategori</h2>
-            <nav>
-                <ul>
-                    <li><a href="#ilustrasi">Ilustrasi</a></li>
-                    <li><a href="#desain-grafis">Desain Grafis</a></li>
-                    <li><a href="#musik">Musik</a></li>
-                    <li><a href="#fotografi">Fotografi</a></li>
-                    <li><a href="#lukisan">Lukisan</a></li>
-                    <li><a href="#3d-art">3D Art</a></li>
-                </ul>
-            </nav>
-        </section>
+        <nav class="category-bar" aria-label="Kategori">
+            <button type="button" class="chip active">Seni Visual</button>
+            <button type="button" class="chip">Pertunjukan</button>
+            <button type="button" class="chip">Musik</button>
+            <button type="button" class="chip">Film &amp; Media</button>
+            <button type="button" class="chip">Desain</button>
+            <button type="button" class="chip">Literasi</button>
+        </nav>
 
         <!-- Galeri Karya (grid 3 kolom) -->
         <section aria-label="Galeri Karya">
@@ -66,84 +56,84 @@
             <div>
                 <article>
                     <figure>
-                        <img src="karya-portrait-1.jpg" alt="Ilustrasi Potret Wanita">
+                        <a href="artist-page-detail.html"><img src="karya-portrait-1.jpg" alt="Ilustrasi Potret Wanita"></a>
                         <figcaption>oleh <a href="#luninini_k">@luninini_k</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-anime.jpg" alt="Karya Anime">
+                        <a href="artist-page-detail.html"><img src="karya-anime.jpg" alt="Karya Anime"></a>
                         <figcaption>oleh <a href="#joetheblack">@joetheblack</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-sketch.jpg" alt="Sketsa Pensil">
+                        <a href="artist-page-detail.html"><img src="karya-sketch.jpg" alt="Sketsa Pensil"></a>
                         <figcaption>oleh <a href="#pie__art">@pie__art</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-fotografi.jpg" alt="Foto Kamera Canon">
+                        <a href="artist-page-detail.html"><img src="karya-fotografi.jpg" alt="Foto Kamera Canon"></a>
                         <figcaption>oleh <a href="#arthelia__">@arthelia__</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-portrait-2.jpg" alt="Ilustrasi Potret">
+                        <a href="artist-page-detail.html"><img src="karya-portrait-2.jpg" alt="Ilustrasi Potret"></a>
                         <figcaption>oleh <a href="#luninini_k">@luninini_k</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-3d.jpg" alt="Seni 3D">
+                        <a href="artist-page-detail.html"><img src="karya-3d.jpg" alt="Seni 3D"></a>
                         <figcaption>oleh <a href="#arthelia__">@arthelia__</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-lukisan.jpg" alt="Lukisan Digital">
+                        <a href="artist-page-detail.html"><img src="karya-lukisan.jpg" alt="Lukisan Digital"></a>
                         <figcaption>oleh <a href="#joetheblack">@joetheblack</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-desain.jpg" alt="Desain Grafis">
+                        <a href="artist-page-detail.html"><img src="karya-desain.jpg" alt="Desain Grafis"></a>
                         <figcaption>oleh <a href="#pie__art">@pie__art</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-portrait-3.jpg" alt="Ilustrasi Karakter">
+                        <a href="artist-page-detail.html"><img src="karya-portrait-3.jpg" alt="Ilustrasi Karakter"></a>
                         <figcaption>oleh <a href="#luninini_k">@luninini_k</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-fotografi-2.jpg" alt="Foto Street">
+                        <a href="artist-page-detail.html"><img src="karya-fotografi-2.jpg" alt="Foto Street"></a>
                         <figcaption>oleh <a href="#arthelia__">@arthelia__</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-anime-2.jpg" alt="Ilustrasi Anime">
+                        <a href="artist-page-detail.html"><img src="karya-anime-2.jpg" alt="Ilustrasi Anime"></a>
                         <figcaption>oleh <a href="#joetheblack">@joetheblack</a></figcaption>
                     </figure>
                 </article>
 
                 <article>
                     <figure>
-                        <img src="karya-sketch-2.jpg" alt="Sketsa Tangan">
+                        <a href="artist-page-detail.html"><img src="karya-sketch-2.jpg" alt="Sketsa Tangan"></a>
                         <figcaption>oleh <a href="#pie__art">@pie__art</a></figcaption>
                     </figure>
                 </article>
@@ -166,5 +156,6 @@
             </ul>
         </nav>
     </footer>
+    <script src="../aset/js/peran.js"></script>
 </body>
 </html>
