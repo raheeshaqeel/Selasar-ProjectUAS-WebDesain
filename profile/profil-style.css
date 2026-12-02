@@ -384,3 +384,216 @@ main {
     column-count: 2;
   }
 }
+
+.detail-postingan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  gap: 24px;
+  min-height: calc(100vh - 70px);
+}
+
+.detail-kartu {
+  display: flex;
+  width: 100%;
+  max-width: 800px;
+  height: 520px;
+  background: #161618;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-kiri {
+  flex: 1.1;
+  position: relative;
+  background: #0d0d0f;
+}
+
+.detail-kiri img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-dots{
+  position: absolute;
+  bottom: 14px;
+  left: 50px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.detail-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.detail-dots .dot.active {
+  background: #fff;
+}
+
+.detail-kanan {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 0;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.detail-user{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail-user img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.btn-ikon {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.btn-ikon:hover{
+  opacity: 0.7;
+}
+
+.menu-opsi {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  background: #242427;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px;
+  gap: 2px;
+  width: 195px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.menu-opsi.show{
+  display: flex;
+}
+
+.menu-opsi button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #e6e6e6;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu-opsi button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.detail-komentar{
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.komentar-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.komentar-item img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.komentar-item p {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #dcdcdc;
+}
+
+.komentar-item strong {
+  font-weight: 600;
+  color: #fff;
+  margin-right: 4px;
+}
+
+.komentar-item small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.detail-bawah {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aksi-ikon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.aksi-kiri {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.detail-bawah .tanggal {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 10px;
+}
+
+.input-komen input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+}
