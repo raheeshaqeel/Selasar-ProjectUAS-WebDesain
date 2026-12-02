@@ -386,12 +386,18 @@ main {
 }
 
 .detail-postingan {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.78);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 24px;
-  gap: 24px;
-  min-height: calc(100vh - 70px);
+  z-index: 999;
+}
+
+.detail-postingan.show {
+  display: flex;
 }
 
 .detail-kartu {
@@ -417,26 +423,6 @@ main {
   object-fit: cover;
 }
 
-.detail-dots{
-  position: absolute;
-  bottom: 14px;
-  left: 50px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-}
-
-.detail-dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.5);
-}
-
-.detail-dots .dot.active {
-  background: #fff;
-}
-
 .detail-kanan {
   flex: 1;
   display: flex;
@@ -454,7 +440,7 @@ main {
   position: relative;
 }
 
-.detail-user{
+.detail-user {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -479,8 +465,51 @@ main {
   transition: opacity 0.2s ease;
 }
 
-.btn-ikon:hover{
+.btn-ikon:hover {
   opacity: 0.7;
+}
+
+.btn-ikon img,
+.inputkomen > img {
+  height: 18px;
+  width: 18px;
+  object-fit: contain;
+}
+
+.menu-opsi {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  background: #242427;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px;
+  gap: 2px;
+  width: 195px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-opsi button img {
+  height: 16px;
+  width: 16px;
+  object-fit: contain;
+}
+
+.input-komen {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.input-komen img {
+  height: 18px;
+  width: 18px;
+  object-fit: contain;
 }
 
 .menu-opsi {
@@ -498,7 +527,7 @@ main {
   z-index: 10;
 }
 
-.menu-opsi.show{
+.menu-opsi.show {
   display: flex;
 }
 
@@ -521,7 +550,7 @@ main {
   background-color: rgba(255, 255, 255, 0.08);
 }
 
-.detail-komentar{
+.detail-komentar {
   flex: 1;
   padding: 16px;
   display: flex;

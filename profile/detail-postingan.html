@@ -54,76 +54,157 @@
         <h1>hanjehanje</h1>
       </header>
 
-      <div class="detail-postingan">
-        <div class="detail-kartu">
-          <div class="detail-kiri">
-            <img id="detailgambar" src="img/karya1.png" alt="detail karya" />
-            <div class="detail-dots">
-              <span class="dot active"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
+      <img src="img/banner.png" alt="Banner" width="100%" />
+      <div class="banner-kreator"></div>
+
+      <div class="wadah-profil-bawah">
+        <div class="kolom-profil-kiri">
+          <section class="profil-kreator">
+            <img src="img/profil.png" alt="Foto Profil" width="150" />
+            <div class="profil-info-kreator">
+              <h2>@hanjehanje</h2>
+              <span class="badge-kreator">Kreator</span>
+            </div>
+
+            <div class="stats-kreator">
+              <div class="stat">
+                <span class="stat-label">Karya</span>
+                <span class="stat-value">8</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Pengikut</span>
+                <span class="stat-value">3</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Mengikuti</span>
+                <span class="stat-value">200</span>
+              </div>
+            </div>
+
+            <a href="#" class="edit-kreator">Edit Profil</a>
+            <a href="#" class="analitik">Analitik</a>
+            <a href="#" class="Unggah">Unggah</a>
+          </section>
+        </div>
+
+        <div class="kolom-profil-kanan">
+          <nav class="profiletabs">
+            <a href="#" class="tab-item active" data-target="tab-postingan">
+              <img src="img/postingan.svg" alt="Galeri" width="30" />
+            </a>
+            <a href="#" class="tab-item" data-target="tab-privat">
+              <img src="img/privat.svg" alt="Privat" width="30" />
+            </a>
+            <a href="#" class="tab-item" data-target="tab-disimpan">
+              <img src="img/disimpan.svg" alt="Tersimpan" width="30" />
+            </a>
+          </nav>
+
+          <div class="karya active" id="tab-postingan">
+            <div class="karya-item">
+              <img src="img/karya1.png" alt="Karya 1" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya2.png" alt="Karya 2" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya3.png" alt="Karya 3" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya4.png" alt="Karya 4" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya5.png" alt="Karya 5" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya6.png" alt="Karya 6" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya7.png" alt="Karya 7" />
             </div>
           </div>
 
-          <div class="detail-kanan">
-            <div class="detail-header">
-              <div class="detail-user">
-                <img src="img/profil.png" alt="hanjehanje" />
-                <span>hanjehanje</span>
-              </div>
+          <div class="karya" id="tab-privat">
+            <div class="karya-item">
+              <img src="img/karya8.png" alt="Karya 1" />
+            </div>
+          </div>
 
-              <button
-                type="button"
-                class="btn-ikon"
-                id="btn-titik"
-                aria-label="Opsi"
-              >
-                <img src="img/titik tiga.svg" alt="Opsi" width="20" />
+          <div class="karya" id="tab-disimpan">
+            <div class="karya-empty-state">
+              <img src="img/disimpan.svg" alt="Kosong" />
+              <h3>Belum ada karya yang disimpan</h3>
+              <p>Karya kreator lain yang simpan akan muncul disini.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="detail-postingan">
+      <div class="detail-kartu">
+        <div class="detail-kiri">
+          <img id="detailgambar" src="img/karya1.png" alt="detail karya" />
+        </div>
+
+        <div class="detail-kanan">
+          <div class="detail-header">
+            <div class="detail-user">
+              <img src="img/profil.png" alt="hanjehanje" />
+              <span>hanjehanje</span>
+            </div>
+
+            <button
+              type="button"
+              class="btn-ikon"
+              id="btn-titik"
+              aria-label="Opsi"
+            >
+              <img src="img/titik tiga.svg" alt="Opsi" width="20" />
+            </button>
+
+            <div class="menu-opsi" id="menu-opsi">
+              <button type="button">
+                <img src="img/ikuti.svg" alt="ikuti" width="16" />
+                <span>Ikuti @hanjehanje</span>
               </button>
-
-              <div class="menu-opsi" id="menu-opsi">
-                <button type="button">
-                  <img src="img/ikuti.svg" alt="ikuti" width="16" />
-                  <span>Ikuti @hanjehanje</span>
-                </button>
-                <button type="button">
-                  <img src="img/blokir.svg" alt="blokir" width="16" />
-                  <span>Blokir @hanjehanje</span>
-                </button>
-                <button type="button">
-                  <img src="img/lapor.svg" alt="lapor" width="16" />
-                  <span>Laporkan Postingan</span>
-                </button>
+              <button type="button">
+                <img src="img/blokir.svg" alt="blokir" width="16" />
+                <span>Blokir @hanjehanje</span>
+              </button>
+              <button type="button">
+                <img src="img/laporkan.svg" alt="lapor" width="16" />
+                <span>Laporkan Postingan</span>
+              </button>
+            </div>
+          </div>
+          <div class="detail-komentar" id="detailKomentar">
+            <div class="komentar-item">
+              <img src="img/profil.png" alt="hanjehanje" />
+              <div>
+                <p>
+                  <strong>hanjehanje</strong> Lorem ipsum dolor sit amet
+                  consectetur adipisicing elit. Quisquam, quod.
+                </p>
+                <small>10 jam yang lalu</small>
               </div>
             </div>
 
-            <div class="detail-komentar" id="detailKomentar">
-              <div class="komentar-item">
-                <img src="img/profil.png" alt="hanjehanje" />
-                <div>
-                  <p>
-                    <strong>hanjehanje</strong> Lorem ipsum dolor sit amet
-                    consectetur adipisicing elit. Quisquam, quod.
-                  </p>
-                  <small>10 jam yang lalu</small>
-                </div>
-              </div>
-
-              <div class="komentar-item">
-                <img src="img/profil.png" alt="hanjehanje" />
-                <div>
-                  <p>
-                    <strong>artgalllery</strong> Lorem ipsum dolor sit amet
-                    consectetur adipisicing elit. Quisquam, quod.
-                  </p>
-                  <small>1m &nbsp; 1 Like &nbsp; Balas</small>
-                </div>
+            <div class="komentar-item">
+              <img src="img/profil2.png" alt="hanjehanje" />
+              <div>
+                <p>
+                  <strong>artgalllery</strong> Lorem ipsum dolor sit amet
+                  consectetur adipisicing elit. Quisquam, quod.
+                </p>
+                <small>1m &nbsp; 1 Like &nbsp; Balas</small>
               </div>
             </div>
+          </div>
 
-            <div class="detail-bawah">
-              <div class="aksi-ikon">
+          <div class="detail-bawah">
+            <div class="aksi-ikon">
+              <div class="aksi-kiri">
                 <button type="button" class="btn-ikon" aria-label="Suka">
                   <img src="img/like.svg" alt="Suka" />
                 </button>
@@ -131,7 +212,7 @@
                   <img src="img/komen.svg" alt="Komentar" />
                 </button>
                 <button type="button" class="btn-ikon" aria-label="Bagikan">
-                  <img src="img/mengirim.svg" alt="Mengirim" />
+                  <img src="img/share.svg" alt="Bagikan" />
                 </button>
               </div>
 
@@ -157,6 +238,7 @@
           </div>
         </div>
       </div>
-    </main>
+    </div>
+    <script src="../aset/js/detail-postingan.js"></script>
   </body>
 </html>
