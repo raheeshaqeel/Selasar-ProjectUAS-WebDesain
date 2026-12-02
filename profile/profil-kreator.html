@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Kreator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="profil-style.css" />
+    <link rel="stylesheet" href="../aset/css/sidebar.css" />
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo Selasar" />
+      <a href="../home-page/home.html" title="Beranda"
+        ><img src="../aset/icon-navbar/beranda.svg" alt="Beranda"
+      /></a>
+      <a href="../artist-page/artist-page.html" title="Artist Page"
+        ><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page"
+      /></a>
+      <a href="#" title="Peta"
+        ><img src="../aset/icon-navbar/maps.svg" alt="Peta"
+      /></a>
+      <a href="#" title="Komunitas"
+        ><img src="../aset/icon-navbar/komunitas.svg" alt="Komunitas"
+      /></a>
+      <a href="#" title="Notifikasi"
+        ><img src="../aset/icon-navbar/notif.svg" alt="Notifikasi"
+      /></a>
+      <a href="#" title="Pengaturan"
+        ><img src="../aset/icon-navbar/setting.svg" alt="Pengaturan"
+      /></a>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <a href="../home-page/home.html" class="kembali" aria-label="Kembali">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <h1>hanjehanje</h1>
+      </header>
+
+      <img src="img/banner.png" alt="Banner" width="100%" />
+      <div class="banner-kreator"></div>
+
+      <div class="wadah-profil-bawah">
+        <div class="kolom-profil-kiri">
+          <section class="profil-kreator">
+            <img src="img/profil.png" alt="Foto Profil" width="150" />
+            <div class="profil-info-kreator">
+              <h2>@hanjehanje</h2>
+              <span class="badge-kreator">Kreator</span>
+            </div>
+
+            <div class="stats-kreator">
+              <div class="stat">
+                <span class="stat-label">Karya</span>
+                <span class="stat-value">8</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Pengikut</span>
+                <span class="stat-value">3</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Mengikuti</span>
+                <span class="stat-value">200</span>
+              </div>
+            </div>
+
+            <a href="#" class="edit-kreator">Edit Profil</a>
+            <a href="#" class="analitik">Analitik</a>
+            <a href="#" class="Unggah">Unggah</a>
+          </section>
+        </div>
+
+        <div class="kolom-profil-kanan">
+          <nav class="profiletabs">
+            <a href="#" class="tab-item active" data-target="tab-postingan">
+              <img src="img/postingan.svg" alt="Galeri" width="30" />
+            </a>
+            <a href="#" class="tab-item" data-target="tab-privat">
+              <img src="img/privat.svg" alt="Privat" width="30" />
+            </a>
+            <a href="#" class="tab-item" data-target="tab-disimpan">
+              <img src="img/disimpan.svg" alt="Tersimpan" width="30" />
+            </a>
+          </nav>
+
+          <div class="karya active" id="tab-postingan">
+            <div class="karya-item">
+              <img src="img/karya1.png" alt="Karya 1" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya2.png" alt="Karya 2" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya3.png" alt="Karya 3" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya4.png" alt="Karya 4" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya5.png" alt="Karya 5" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya6.png" alt="Karya 6" />
+            </div>
+            <div class="karya-item">
+              <img src="img/karya7.png" alt="Karya 7" />
+            </div>
+          </div>
+
+          <div class="karya" id="tab-privat">
+            <div class="karya-item">
+              <img src="img/karya8.png" alt="Karya 1" />
+            </div>
+          </div>
+
+          <div class="karya" id="tab-disimpan">
+            <div class="karya-empty-state">
+              <img src="img/disimpan.svg" alt="Kosong" />
+              <h3>Belum ada karya yang disimpan</h3>
+              <p>Karya kreator lain yang simpan akan muncul disini.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../aset/js/profil.js"></script>
+  </body>
+</html>
