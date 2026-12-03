@@ -4,22 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lokasi Event - Selasar</title>
-    <link rel="stylesheet" href="lokasi.css" />
     <link rel="stylesheet" href="../aset/css/sidebar.css" />
     <link rel="stylesheet" href="../aset/css/topbar.css" />
+    <link rel="stylesheet" href="map.css" />
   </head>
 
   <body>
     <aside class="sidebar">
       <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo Selasar" />
       <a href="../home-page/home.html" title="Beranda"><img src="../aset/icon-navbar/beranda.svg" alt="Beranda" /></a>
-      <a href="artist-page.html" title="Artist Page" aria-current="page"><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page" /></a>
-      <a href="#" title="Peta"><img src="../aset/icon-navbar/maps.svg" alt="Peta" /></a>
+      <a href="artist-page.html" title="Artist Page"><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page" /></a>
+      <a href="map-page.html" title="Peta" aria-current="page"><img src="../aset/icon-navbar/maps.svg" alt="Peta" /></a>
       <a href="#" title="Komunitas"><img src="../aset/icon-navbar/komunitas.svg" alt="Komunitas" /></a>
       <a href="#" title="Notifikasi"><img src="../aset/icon-navbar/notif.svg" alt="Notifikasi" /></a>
       <a href="#" title="Pengaturan"><img src="../aset/icon-navbar/setting.svg" alt="Pengaturan" /></a>
     </aside>
-    s
 
     <main class="main-content">
       <header class="topbar">
@@ -45,45 +44,32 @@
         </div>
       </header>
 
-      <!-- KATEGORI EVENT -->
-      <section class="category-section">
-        <button class="category-btn active" data-filter="all">Semua</button>
-
-        <button class="category-btn" data-filter="pameran">Pameran</button>
-
-        <button class="category-btn" data-filter="teater">Teater</button>
-
-        <button class="category-btn" data-filter="festival">Festival</button>
-
-        <button class="category-btn" data-filter="lokakarya">Lokakarya</button>
-
-        <button class="category-btn" data-filter="musikal">Musikal</button>
-
-        <button class="category-btn" data-filter="talkshow">Talkshow</button>
-
-        <button class="category-btn" data-filter="workshop">Workshop</button>
+      <section class="category-bar">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="pameran">Pameran</button>
+        <button class="chip" data-filter="teater">Teater</button>
+        <button class="chip" data-filter="festival">Festival</button>
+        <button class="chip" data-filter="lokakarya">Lokakarya</button>
+        <button class="chip" data-filter="musikal">Musikal</button>
+        <button class="chip" data-filter="talkshow">Talkshow</button>
+        <button class="chip" data-filter="workshop">Workshop</button>
       </section>
 
-      <!-- CONTENT LOKASI -->
       <section class="location-content">
-        <!-- MAP -->
         <div class="map-container">
           <img src="images/map-lokasi.png" alt="Peta lokasi event" class="map-image" />
 
-          <!-- PIN LOKASI 1 -->
-          <button class="map-pin pin-one" title="Museum Bahari">
+          <button class="map-pin pin-one">
             <img src="images/museum-bahari.jpg" alt="Museum Bahari" />
           </button>
 
-          <!-- PIN LOKASI 2 -->
-          <button class="map-pin pin-two" title="Musikal Perahu Kertas">
+          <button class="map-pin pin-two">
             <img src="images/perahu-kertas.jpg" alt="Musikal Perahu Kertas" />
           </button>
         </div>
 
-        <!-- DAFTAR EVENT -->
+        <!--event-->
         <div class="event-list">
-          <!-- EVENT 1 -->
           <article class="event-card" data-category="pertunjukan musikal">
             <div class="event-info">
               <span class="event-category">Pertunjukan</span>
@@ -109,10 +95,9 @@
             <img src="images/perahu-kertas.jpg" alt="Musikal Perahu Kertas" class="event-thumbnail" />
           </article>
 
-          <!-- EVENT 2 -->
           <article class="event-card" data-category="pameran festival">
             <div class="event-info">
-              <span class="event-category">Pertunjukan</span>
+              <span class="event-category">Pameran</span>
 
               <h2>Pameran & Festival Seni Visual</h2>
 
@@ -131,10 +116,13 @@
                 <p>Rp 2.000 - Rp 5.000</p>
               </div>
             </div>
+
             <img src="images/museum-bahari.jpg" alt="Pameran Seni Visual" class="event-thumbnail" />
           </article>
         </div>
       </section>
     </main>
+
+    <script src="map.js"></script>
   </body>
 </html>
