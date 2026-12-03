@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="eng">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lokasi Event - Selasar</title>
+    <link rel="stylesheet" href="lokasi.css" />
+    <link rel="stylesheet" href="../aset/css/sidebar.css" />
+    <link rel="stylesheet" href="../aset/css/topbar.css" />
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo Selasar" />
+      <a href="../home-page/home.html" title="Beranda"><img src="../aset/icon-navbar/beranda.svg" alt="Beranda" /></a>
+      <a href="artist-page.html" title="Artist Page" aria-current="page"><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page" /></a>
+      <a href="#" title="Peta"><img src="../aset/icon-navbar/maps.svg" alt="Peta" /></a>
+      <a href="#" title="Komunitas"><img src="../aset/icon-navbar/komunitas.svg" alt="Komunitas" /></a>
+      <a href="#" title="Notifikasi"><img src="../aset/icon-navbar/notif.svg" alt="Notifikasi" /></a>
+      <a href="#" title="Pengaturan"><img src="../aset/icon-navbar/setting.svg" alt="Pengaturan" /></a>
+    </aside>
+    s
+
+    <main class="main-content">
+      <header class="topbar">
+        <form class="search-box" role="search">
+          <span class="icon-search"></span>
+          <input type="search" name="q" placeholder="Cari acara yang ingin kamu kunjungi" aria-label="Cari acara" />
+          <button type="button" class="icon-camera" aria-label="Cari lewat gambar"></button>
+          <button type="button" class="icon-mic" aria-label="Cari lewat suara"></button>
+        </form>
+
+        <div class="profile-menu">
+          <a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html" aria-label="Profil saya">
+            <img src="img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator" />
+          </a>
+          <button type="button" class="icon-chevron" aria-label="Menu profil" aria-haspopup="true"></button>
+          <ul class="profile-dropdown">
+            <li>
+              <a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html">Profil Saya</a>
+            </li>
+            <li><a href="#">Disimpan</a></li>
+            <li><a href="../landing-page/landing-page.html">Keluar</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- KATEGORI EVENT -->
+      <section class="category-section">
+        <button class="category-btn active" data-filter="all">Semua</button>
+
+        <button class="category-btn" data-filter="pameran">Pameran</button>
+
+        <button class="category-btn" data-filter="teater">Teater</button>
+
+        <button class="category-btn" data-filter="festival">Festival</button>
+
+        <button class="category-btn" data-filter="lokakarya">Lokakarya</button>
+
+        <button class="category-btn" data-filter="musikal">Musikal</button>
+
+        <button class="category-btn" data-filter="talkshow">Talkshow</button>
+
+        <button class="category-btn" data-filter="workshop">Workshop</button>
+      </section>
+
+      <!-- CONTENT LOKASI -->
+      <section class="location-content">
+        <!-- MAP -->
+        <div class="map-container">
+          <img src="images/map-lokasi.png" alt="Peta lokasi event" class="map-image" />
+
+          <!-- PIN LOKASI 1 -->
+          <button class="map-pin pin-one" title="Museum Bahari">
+            <img src="images/museum-bahari.jpg" alt="Museum Bahari" />
+          </button>
+
+          <!-- PIN LOKASI 2 -->
+          <button class="map-pin pin-two" title="Musikal Perahu Kertas">
+            <img src="images/perahu-kertas.jpg" alt="Musikal Perahu Kertas" />
+          </button>
+        </div>
+
+        <!-- DAFTAR EVENT -->
+        <div class="event-list">
+          <!-- EVENT 1 -->
+          <article class="event-card" data-category="pertunjukan musikal">
+            <div class="event-info">
+              <span class="event-category">Pertunjukan</span>
+
+              <h2>Musikal Perahu Kertas</h2>
+
+              <div class="event-detail">
+                <span class="detail-icon">▦</span>
+                <p>30 Januari - 15 Februari 2026</p>
+              </div>
+
+              <div class="event-detail">
+                <span class="detail-icon">♦</span>
+                <p>Ciputra Artpreneur Theatre, Jakarta Selatan</p>
+              </div>
+
+              <div class="event-detail">
+                <span class="detail-icon">◆</span>
+                <p>Rp 299.000 - Rp 999.000</p>
+              </div>
+            </div>
+
+            <img src="images/perahu-kertas.jpg" alt="Musikal Perahu Kertas" class="event-thumbnail" />
+          </article>
+
+          <!-- EVENT 2 -->
+          <article class="event-card" data-category="pameran festival">
+            <div class="event-info">
+              <span class="event-category">Pertunjukan</span>
+
+              <h2>Pameran & Festival Seni Visual</h2>
+
+              <div class="event-detail">
+                <span class="detail-icon">▦</span>
+                <p>Berakhir pada 26 Maret 2026</p>
+              </div>
+
+              <div class="event-detail">
+                <span class="detail-icon">♦</span>
+                <p>Museum Bahari, Jakarta Utara</p>
+              </div>
+
+              <div class="event-detail">
+                <span class="detail-icon">◆</span>
+                <p>Rp 2.000 - Rp 5.000</p>
+              </div>
+            </div>
+            <img src="images/museum-bahari.jpg" alt="Pameran Seni Visual" class="event-thumbnail" />
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
