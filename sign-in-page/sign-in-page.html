@@ -16,23 +16,23 @@
   <div class="auth">
 
     <section class="auth-art">
-      <img src="/sign-in-page/img/foto6.jpeg" alt="Lukisan langit-langit klasik">
+      <img src="img/foto6.jpeg" alt="Lukisan langit-langit klasik">
     </section>
 
     <main class="auth-panel">
       <div class="auth-box">
         <h1 class="wordmark">Selasar</h1>
 
-        <form class="form" action="#" method="post">
+        <form class="form" action="#" method="post" data-next="../choose-roles/choose-role.html">
           <label for="email">Alamat Email</label>
           <input type="email" id="email" name="email" autocomplete="email">
 
           <label for="sandi">Kata Sandi</label>
           <input type="password" id="sandi" name="sandi" autocomplete="current-password">
 
-          <a class="link-forgot" href="lupa-sandi.html">Lupa kata sandi?</a>
+          <a class="link-forgot" href="#">Lupa kata sandi?</a>
 
-          <button class="btn-block" type="submit" href="../choose-roles/choose_role.html">Masuk</button>
+          <button class="btn-block" type="submit">Masuk</button>
         </form>
         
         <p class="switch">Belum punya akun? <a href="../register-page/register-page.html">Daftar</a></p>
@@ -54,5 +54,6 @@
 
   </div>
 
+  <script src="../aset/js/form-redirect.js"></script>
 </body>
 </html>

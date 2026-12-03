@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: "Koolegant";
-  src: url("fonts/Koolegant.ttf") format("truetype");
+  src: url("../aset/fonts/Koolegant.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
@@ -128,6 +128,21 @@ div[select2] {
 
 .role-card.selected img {
   filter: brightness(0.8);
+}
+
+.role-card.selected {
+  border: 3px solid #5117ff;
+  box-shadow: 0 0 18px rgba(38, 26, 126, 0.45);
+  transform: scale(0.98);
+}
+
+.role-card.selected::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(53, 32, 123, 0.25);
+  z-index: 1;
+  pointer-events: none;
 }
 
 body > button {
