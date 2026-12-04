@@ -72,7 +72,6 @@
     { user: "pie__art", avatar: "img/avatar-pieart.jpg", teks: "Permainan warnanya halus sekali. Ditunggu karya berikutnya!", waktu: "1 hari lalu" },
   ];
 
-  // ---------- Utilitas ----------
   function simpan(key, val) {
     try { localStorage.setItem("selasar-artist:" + key, val ? "1" : "0"); } catch (e) {}
   }
@@ -86,3 +85,80 @@
     var d = new Date(iso + "T00:00:00");
     return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
   }
+
+   var toastTimer;
+  function toast(pesan) {
+    var el = document.querySelector(".toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+    }
+    // Saat pop-up terbuka, toast harus berada di dalamnya agar terlihat
+    var host = document.querySelector("dialog[open]") || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
+    el.textContent = pesan;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("is-show"); }, 2000);
+  }
+
+  // ---------- Filter kategori lewat chip di bawah search bar ----------
+  // Klik chip = tampilkan kategori itu. Klik chip yang sama lagi = tampilkan semua.
+  var chips = document.querySelectorAll(".category-bar .chip[data-filter]");
+  var kartu = document.querySelectorAll(".gallery-grid article");
+  var kosong = document.querySelector(".gallery-empty");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var aktif = !chip.classList.contains("active");
+      chips.forEach(function (c) {
+        c.classList.remove("active");
+        c.setAttribute("aria-pressed", "false");
+      });
+      if (aktif) {
+        chip.classList.add("active");
+        chip.setAttribute("aria-pressed", "true");
+      }
+      var f = aktif ? chip.dataset.filter : "semua";
+      var tampil = 0;
+      kartu.forEach(function (k) {
+        var cocok = f === "semua" || k.dataset.kategori === f;
+        k.hidden = !cocok;
+        if (cocok) tampil++;
+      });
+      if (kosong) kosong.hidden = tampil > 0;
+    });
+  });
+
+  // ---------- Menu titik tiga di kartu ----------
+  function tutupMenu() {
+    document.querySelectorAll(".card-menu").forEach(function (m) { m.hidden = true; });
+    document.querySelectorAll(".card-menu-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+  document.querySelectorAll(".card-menu-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var menu = btn.nextElementSibling;
+      var buka = menu.hidden;
+      tutupMenu();
+      menu.hidden = !buka;
+      btn.setAttribute("aria-expanded", buka ? "true" : "false");
+    });
+  });
+  document.querySelectorAll(".card-menu [data-menu]").forEach(function (item) {
+    item.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var id = item.closest("article").dataset.karya;
+      if (item.dataset.menu === "simpan") {
+        var on = !baca("bookmark-" + id);
+        simpan("bookmark-" + id, on);
+        toast(on ? "Karya disimpan" : "Dihapus dari simpanan");
+      } else {
+        salinTautan(new URL("artist-page-detail.html?karya=" + id, location.href).href);
+      }
+      tutupMenu();
+    });
+  });
+  document.addEventListener("click", function () { tutupMenu(); });
+  
