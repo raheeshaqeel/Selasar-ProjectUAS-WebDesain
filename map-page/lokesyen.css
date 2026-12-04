@@ -193,3 +193,17 @@ body {
   .event-thumbnail { width: 100%; aspect-ratio: 16 / 9; }
 }
 
+@media (max-width: 640px) {
+  .main-content { padding: 16px; }
+  .map-container { height: auto; border-radius: 16px; }
+  .map-frame { height: 300px; }
+  .map-info {
+    position: static; flex-wrap: wrap; gap: 10px;
+    border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  }
+  .map-info img { width: 64px; height: 48px; }
+  .btn-rute { width: 100%; text-align: center; }
+  .event-list { grid-template-columns: 1fr; }
+  .event-card { flex-direction: row; }
+  .event-thumbnail { width: 96px; aspect-ratio: 1 / 1; }
+}
