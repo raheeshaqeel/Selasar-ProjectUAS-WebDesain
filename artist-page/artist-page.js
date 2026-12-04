@@ -237,3 +237,75 @@
     document.querySelector("[data-artist-username]").textContent = "@" + k.artist;
     document.querySelector("[data-artist-link]").href = a.link;
     document.querySelector(".artist-mini [data-follow]").dataset.follow = k.artist;
+ // Info artist
+    document.querySelector("[data-artist-avatar]").src = a.avatar;
+    document.querySelector("[data-artist-nama]").textContent = a.nama;
+    document.querySelector("[data-artist-username]").textContent = "@" + k.artist;
+    document.querySelector("[data-artist-link]").href = a.link;
+    document.querySelector(".artist-mini [data-follow]").dataset.follow = k.artist;
+
+    // Karya lainnya (semua karya selain yang sedang dibuka)
+    var daftar = document.querySelector("[data-karya-lainnya]");
+    if (daftar) {
+      daftar.innerHTML = "";
+      Object.keys(KARYA).forEach(function (key) {
+        if (key === id) return;
+        var x = KARYA[key];
+        var li = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "artist-page-detail.html?karya=" + key;
+        var img = document.createElement("img");
+        img.src = x.gambar;
+        img.alt = "Thumbnail " + x.judul;
+        img.loading = "lazy";
+        var cap = document.createElement("span");
+        cap.className = "lainnya-caption";
+        var strong = document.createElement("strong");
+        strong.textContent = x.judul;
+        cap.appendChild(strong);
+        cap.appendChild(document.createTextNode(" @" + x.artist));
+        link.appendChild(img);
+        link.appendChild(cap);
+        li.appendChild(link);
+        daftar.appendChild(li);
+      });
+   // Suka
+    var like = document.querySelector("[data-like]");
+    var likeCount = document.querySelector("[data-like-count]");
+    function aturLike(on) {
+      like.setAttribute("aria-pressed", on ? "true" : "false");
+      like.title = on ? "Batal suka" : "Suka";
+      likeCount.textContent = angka(k.suka + (on ? 1 : 0));
+    }
+    aturLike(baca("like-" + id));
+    like.addEventListener("click", function () {
+      var on = like.getAttribute("aria-pressed") !== "true";
+      aturLike(on);
+      simpan("like-" + id, on);
+    });
+
+    // Simpan (bookmark)
+    var bm = document.querySelector("[data-bookmark]");
+    var bmLabel = document.querySelector("[data-bookmark-label]");
+    function aturBookmark(on) {
+      bm.setAttribute("aria-pressed", on ? "true" : "false");
+      bmLabel.textContent = on ? "Tersimpan" : "Simpan";
+    }
+    aturBookmark(baca("bookmark-" + id));
+    bm.addEventListener("click", function () {
+      var on = bm.getAttribute("aria-pressed") !== "true";
+      aturBookmark(on);
+      simpan("bookmark-" + id, on);
+      toast(on ? "Karya disimpan" : "Dihapus dari simpanan");
+    });
+
+    // Bagikan: salin tautan
+    var share = document.querySelector("[data-share]");
+    share.addEventListener("click", function () { salinTautan(location.href); });
+
+    // Komentar
+    var textarea = document.getElementById("komentarInput");
+    var tombolKomentar = document.querySelector("[data-focus-komentar]");
+    if (tombolKomentar && textarea) {
+      tombolKomentar.addEventListener("click", function () { textarea.focus(); });
+    }
