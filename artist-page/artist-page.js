@@ -237,3 +237,38 @@
     document.querySelector("[data-artist-username]").textContent = "@" + k.artist;
     document.querySelector("[data-artist-link]").href = a.link;
     document.querySelector(".artist-mini [data-follow]").dataset.follow = k.artist;
+ // Info artist
+    document.querySelector("[data-artist-avatar]").src = a.avatar;
+    document.querySelector("[data-artist-nama]").textContent = a.nama;
+    document.querySelector("[data-artist-username]").textContent = "@" + k.artist;
+    document.querySelector("[data-artist-link]").href = a.link;
+    document.querySelector(".artist-mini [data-follow]").dataset.follow = k.artist;
+
+    // Karya lainnya (semua karya selain yang sedang dibuka)
+    var daftar = document.querySelector("[data-karya-lainnya]");
+    if (daftar) {
+      daftar.innerHTML = "";
+      Object.keys(KARYA).forEach(function (key) {
+        if (key === id) return;
+        var x = KARYA[key];
+        var li = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "artist-page-detail.html?karya=" + key;
+        var img = document.createElement("img");
+        img.src = x.gambar;
+        img.alt = "Thumbnail " + x.judul;
+        img.loading = "lazy";
+        var cap = document.createElement("span");
+        cap.className = "lainnya-caption";
+        var strong = document.createElement("strong");
+        strong.textContent = x.judul;
+        cap.appendChild(strong);
+        cap.appendChild(document.createTextNode(" @" + x.artist));
+        link.appendChild(img);
+        link.appendChild(cap);
+        li.appendChild(link);
+        daftar.appendChild(li);
+      });
+    }
+  }
+})();
