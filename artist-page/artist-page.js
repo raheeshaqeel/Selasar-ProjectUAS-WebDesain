@@ -269,6 +269,43 @@
         li.appendChild(link);
         daftar.appendChild(li);
       });
+   // Suka
+    var like = document.querySelector("[data-like]");
+    var likeCount = document.querySelector("[data-like-count]");
+    function aturLike(on) {
+      like.setAttribute("aria-pressed", on ? "true" : "false");
+      like.title = on ? "Batal suka" : "Suka";
+      likeCount.textContent = angka(k.suka + (on ? 1 : 0));
     }
-  }
-})();
+    aturLike(baca("like-" + id));
+    like.addEventListener("click", function () {
+      var on = like.getAttribute("aria-pressed") !== "true";
+      aturLike(on);
+      simpan("like-" + id, on);
+    });
+
+    // Simpan (bookmark)
+    var bm = document.querySelector("[data-bookmark]");
+    var bmLabel = document.querySelector("[data-bookmark-label]");
+    function aturBookmark(on) {
+      bm.setAttribute("aria-pressed", on ? "true" : "false");
+      bmLabel.textContent = on ? "Tersimpan" : "Simpan";
+    }
+    aturBookmark(baca("bookmark-" + id));
+    bm.addEventListener("click", function () {
+      var on = bm.getAttribute("aria-pressed") !== "true";
+      aturBookmark(on);
+      simpan("bookmark-" + id, on);
+      toast(on ? "Karya disimpan" : "Dihapus dari simpanan");
+    });
+
+    // Bagikan: salin tautan
+    var share = document.querySelector("[data-share]");
+    share.addEventListener("click", function () { salinTautan(location.href); });
+
+    // Komentar
+    var textarea = document.getElementById("komentarInput");
+    var tombolKomentar = document.querySelector("[data-focus-komentar]");
+    if (tombolKomentar && textarea) {
+      tombolKomentar.addEventListener("click", function () { textarea.focus(); });
+    }
