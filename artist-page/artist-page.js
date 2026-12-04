@@ -161,4 +161,79 @@
     });
   });
   document.addEventListener("click", function () { tutupMenu(); });
-  
+   function salinTautan(url) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(
+        function () { toast("Tautan karya disalin"); },
+        function () { toast("Tautan tidak dapat disalin"); }
+      );
+    } else {
+      toast("Salin tautan dari address bar browser");
+    }
+  }
+
+  // ---------- Tombol Follow ----------
+  function aturFollow(btn, aktif) {
+    btn.setAttribute("aria-pressed", aktif ? "true" : "false");
+    btn.textContent = aktif ? "Following" : "Follow";
+  }
+  function pasangFollow() {
+    document.querySelectorAll("[data-follow]").forEach(function (btn) {
+      var user = btn.dataset.follow;
+      aturFollow(btn, baca("follow-" + user));
+      updatePengikut(btn);
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", function () {
+        var u = btn.dataset.follow;
+        var aktif = btn.getAttribute("aria-pressed") !== "true";
+        aturFollow(btn, aktif);
+        simpan("follow-" + u, aktif);
+        updatePengikut(btn);
+        toast(aktif ? "Kamu mengikuti @" + u : "Berhenti mengikuti @" + u);
+      });
+    });
+  }
+  function updatePengikut(btn) {
+    var profil = btn.closest(".artist-profile");
+    var el = profil && profil.querySelector("[data-follower-count]");
+    if (!el) return;
+    var dasar = parseInt(el.dataset.followerCount, 10) || 0;
+    el.textContent = angka(dasar + (btn.getAttribute("aria-pressed") === "true" ? 1 : 0));
+  }
+
+  // ---------- Muat lebih banyak ----------
+  var muat = document.querySelector('section[aria-label="Navigasi Halaman"] button');
+  if (muat) {
+    muat.addEventListener("click", function () {
+      muat.textContent = "Semua karya sudah ditampilkan";
+      muat.disabled = true;
+    });
+  }
+
+  // ---------- Halaman detail ----------
+  var gambar = document.querySelector("[data-karya-gambar]");
+  if (gambar) {
+    var params = new URLSearchParams(location.search);
+    var id = params.get("karya");
+    if (!KARYA[id]) id = "niki";
+    var k = KARYA[id];
+    var a = ARTIST[k.artist];
+
+    // Isi data karya
+    gambar.src = k.gambar;
+    gambar.alt = k.alt;
+    document.title = k.judul + " - Artist Page";
+    document.querySelector("[data-karya-judul]").textContent = k.judul;
+    document.querySelector("[data-karya-kategori]").textContent = k.kategori;
+    document.querySelector("[data-karya-deskripsi]").textContent = k.deskripsi;
+    var tgl = document.querySelector("[data-karya-tanggal]");
+    tgl.dateTime = k.tanggal;
+    tgl.textContent = formatTanggal(k.tanggal);
+
+    // Info artist
+    document.querySelector("[data-artist-avatar]").src = a.avatar;
+    document.querySelector("[data-artist-nama]").textContent = a.nama;
+    document.querySelector("[data-artist-username]").textContent = "@" + k.artist;
+    document.querySelector("[data-artist-link]").href = a.link;
+    document.querySelector(".artist-mini [data-follow]").dataset.follow = k.artist;
