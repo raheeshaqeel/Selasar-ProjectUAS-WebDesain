@@ -43,103 +43,125 @@
       </header>
 
       <nav class="category-bar" aria-label="Kategori">
-        <button type="button" class="chip active">Seni Visual</button>
-        <button type="button" class="chip">Pertunjukan</button>
-        <button type="button" class="chip">Musik</button>
-        <button type="button" class="chip">Film &amp; Media</button>
-        <button type="button" class="chip">Desain</button>
-        <button type="button" class="chip">Literasi</button>
+        <button type="button" class="chip" data-filter="ilustrasi" aria-pressed="false">Ilustrasi</button>
+        <button type="button" class="chip" data-filter="desain-grafis" aria-pressed="false">Desain Grafis</button>
+        <button type="button" class="chip" data-filter="musik" aria-pressed="false">Musik</button>
+        <button type="button" class="chip" data-filter="fotografi" aria-pressed="false">Fotografi</button>
+        <button type="button" class="chip" data-filter="lukisan" aria-pressed="false">Lukisan</button>
+        <button type="button" class="chip" data-filter="3d-art" aria-pressed="false">3D Art</button>
       </nav>
 
-      <!-- Galeri Karya (grid 3 kolom) -->
+      <!-- Galeri Karya (masonry) -->
       <section aria-label="Galeri Karya">
-        <h2>Karya Terbaru</h2>
-
-        <div>
-          <article>
+        <h2 class="sr-only">Karya Terbaru</h2>
+        <div class="gallery-grid">
+          <article data-kategori="ilustrasi" data-karya="niki">
             <figure>
-              <a href="artist-page-detail.html"><img src="karya-portrait-1.jpg" alt="Ilustrasi Potret Wanita" /></a>
-              <figcaption>oleh <a href="#luninini_k">@luninini_k</a></figcaption>
+              <a href="artist-page-detail.html?karya=niki" class="thumb" data-buka-karya="niki">
+                <img src="img/karya-niki.jpg" alt="Ilustrasi monokrom pria berambut undercut dengan setelan hitam" loading="lazy" />
+              </a>
+              <figcaption>
+                <a href="artist-page-detail.html?karya=niki" data-buka-karya="niki">@luninini_k</a>
+                <button type="button" class="card-menu-btn" aria-label="Opsi karya" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+                <ul class="card-menu" hidden>
+                  <li><button type="button" data-menu="simpan">Simpan karya</button></li>
+                  <li><button type="button" data-menu="salin">Salin tautan</button></li>
+                </ul>
+              </figcaption>
             </figure>
           </article>
-
-          <article>
+          <article data-kategori="lukisan" data-karya="ikan-kota">
             <figure>
-              <a href="artist-page-detail.html"><img src="karya-anime.jpg" alt="Karya Anime" /></a>
-              <figcaption>oleh <a href="#jaetheblack">@jaetheblack</a></figcaption>
+              <a href="artist-page-detail.html?karya=ikan-kota" class="thumb" data-buka-karya="ikan-kota">
+                <img src="img/karya-ikan-kota.jpg" alt="Lukisan digital perempuan berambut hitam dengan ikan raksasa di atas kota" loading="lazy" />
+              </a>
+              <figcaption>
+                <a href="artist-page-detail.html?karya=ikan-kota" data-buka-karya="ikan-kota">@jaetheblack</a>
+                <button type="button" class="card-menu-btn" aria-label="Opsi karya" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+                <ul class="card-menu" hidden>
+                  <li><button type="button" data-menu="simpan">Simpan karya</button></li>
+                  <li><button type="button" data-menu="salin">Salin tautan</button></li>
+                </ul>
+              </figcaption>
             </figure>
           </article>
-
-          <article>
+          <article data-kategori="ilustrasi" data-karya="potret-tinta">
             <figure>
-              <a href="artist-page-detail.html"><img src="karya-sketch.jpg" alt="Sketsa Pensil" /></a>
-              <figcaption>oleh <a href="#pie__art">@pie__art</a></figcaption>
+              <a href="artist-page-detail.html?karya=potret-tinta" class="thumb" data-buka-karya="potret-tinta">
+                <img src="img/karya-potret-tinta.jpg" alt="Sketsa tinta perempuan berambut hitam panjang dengan kerah bulu" loading="lazy" />
+              </a>
+              <figcaption>
+                <a href="artist-page-detail.html?karya=potret-tinta" data-buka-karya="potret-tinta">@pie__art</a>
+                <button type="button" class="card-menu-btn" aria-label="Opsi karya" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+                <ul class="card-menu" hidden>
+                  <li><button type="button" data-menu="simpan">Simpan karya</button></li>
+                  <li><button type="button" data-menu="salin">Salin tautan</button></li>
+                </ul>
+              </figcaption>
             </figure>
           </article>
-
-          <article>
+          <article data-kategori="desain-grafis" data-karya="kolase-pop">
             <figure>
-              <a href="artist-page-detail.html"><img src="karya-fotografi.jpg" alt="Foto Kamera Canon" /></a>
-              <figcaption>oleh <a href="#arthelia__">@arthelia__</a></figcaption>
+              <a href="artist-page-detail.html?karya=kolase-pop" class="thumb" data-buka-karya="kolase-pop">
+                <img src="img/karya-kolase-pop.jpg" alt="Desain grafis kolase pop berwarna merah muda dan hijau" loading="lazy" />
+              </a>
+              <figcaption>
+                <a href="artist-page-detail.html?karya=kolase-pop" data-buka-karya="kolase-pop">@pie__art</a>
+                <button type="button" class="card-menu-btn" aria-label="Opsi karya" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+                <ul class="card-menu" hidden>
+                  <li><button type="button" data-menu="simpan">Simpan karya</button></li>
+                  <li><button type="button" data-menu="salin">Salin tautan</button></li>
+                </ul>
+              </figcaption>
             </figure>
           </article>
-
-          <article>
+          <article data-kategori="lukisan" data-karya="dedaunan">
             <figure>
-              <a href="artist-page-detail.html"><img src="karya-portrait-2.jpg" alt="Ilustrasi Potret" /></a>
-              <figcaption>oleh <a href="#luninini_k">@luninini_k</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-3d.jpg" alt="Seni 3D" /></a>
-              <figcaption>oleh <a href="#arthelia__">@arthelia__</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-lukisan.jpg" alt="Lukisan Digital" /></a>
-              <figcaption>oleh <a href="#jaetheblack">@jaetheblack</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-desain.jpg" alt="Desain Grafis" /></a>
-              <figcaption>oleh <a href="#pie__art">@pie__art</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-portrait-3.jpg" alt="Ilustrasi Karakter" /></a>
-              <figcaption>oleh <a href="#luninini_k">@luninini_k</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-fotografi-2.jpg" alt="Foto Street" /></a>
-              <figcaption>oleh <a href="#arthelia__">@arthelia__</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-anime-2.jpg" alt="Ilustrasi Anime" /></a>
-              <figcaption>oleh <a href="#jaetheblack">@jaetheblack</a></figcaption>
-            </figure>
-          </article>
-
-          <article>
-            <figure>
-              <a href="artist-page-detail.html"><img src="karya-sketch-2.jpg" alt="Sketsa Tangan" /></a>
-              <figcaption>oleh <a href="#pie__art">@pie__art</a></figcaption>
+              <a href="artist-page-detail.html?karya=dedaunan" class="thumb" data-buka-karya="dedaunan">
+                <img src="img/karya-dedaunan.jpg" alt="Lukisan digital potret perempuan di balik dedaunan kuning hijau" loading="lazy" />
+              </a>
+              <figcaption>
+                <a href="artist-page-detail.html?karya=dedaunan" data-buka-karya="dedaunan">@arthelia__</a>
+                <button type="button" class="card-menu-btn" aria-label="Opsi karya" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+                <ul class="card-menu" hidden>
+                  <li><button type="button" data-menu="simpan">Simpan karya</button></li>
+                  <li><button type="button" data-menu="salin">Salin tautan</button></li>
+                </ul>
+              </figcaption>
             </figure>
           </article>
         </div>
+        <p class="gallery-empty" hidden>Belum ada karya di kategori ini.</p>
       </section>
 
       <!-- Muat Lebih Banyak -->
@@ -158,6 +180,74 @@
         </ul>
       </nav>
     </footer>
+
+    <!-- ===== Pop-up Detail Karya (muncul saat karya diklik) ===== -->
+    <dialog class="karya-modal" aria-label="Detail karya">
+      <button type="button" class="modal-close" data-tutup-modal aria-label="Tutup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <div class="modal-body">
+        <figure class="modal-art">
+          <img src="img/karya-niki.jpg" alt="" data-m-gambar />
+        </figure>
+
+        <div class="modal-panel">
+          <header class="modal-head">
+            <img src="img/avatar-luninini.jpg" alt="" data-m-avatar />
+            <div>
+              <strong data-m-username>luninini_k</strong>
+              <span data-m-kategori>Ilustrasi</span>
+            </div>
+            <button type="button" class="btn-follow btn-follow-sm" data-follow="luninini_k" aria-pressed="false">Follow</button>
+          </header>
+
+          <div class="modal-scroll">
+            <article class="modal-caption">
+              <img src="img/avatar-luninini.jpg" alt="" data-m-avatar />
+              <div>
+                <p><strong data-m-username>luninini_k</strong> <span class="modal-judul" data-m-judul>니키 (Niki)</span></p>
+                <p data-m-deskripsi></p>
+              </div>
+            </article>
+            <div class="modal-komentar" data-m-komentar></div>
+          </div>
+
+          <div class="modal-actions">
+            <div class="karya-actions">
+              <button type="button" class="action-btn" data-m-like aria-pressed="false" title="Suka">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Zm0 0 4-7a2.5 2.5 0 0 1 2.9 2.9L13.3 9H19a2 2 0 0 1 2 2.3l-1.3 8A2 2 0 0 1 17.7 21H7" /></svg><span data-m-like-count>0</span>
+              </button>
+              <button type="button" class="action-btn" data-m-fokus title="Komentar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.1A8.5 8.5 0 1 1 21 12Z" /></svg><span data-m-jumlah-komentar>0</span>
+              </button>
+              <button type="button" class="action-btn" data-m-share title="Bagikan">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg
+                ><span class="sr-only">Bagikan</span>
+              </button>
+              <button type="button" class="action-btn action-bookmark" data-m-bookmark aria-pressed="false" title="Simpan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21V3Z" /></svg><span class="sr-only">Simpan</span>
+              </button>
+            </div>
+            <p class="karya-date">Dipublikasikan <time data-m-tanggal></time></p>
+            <a class="modal-detail-link" href="artist-page-detail.html" data-m-detail>Lihat halaman detail &rarr;</a>
+          </div>
+
+          <form class="modal-form">
+            <label for="modalKomentar" class="sr-only">Tambahkan komentar</label>
+            <input id="modalKomentar" type="text" placeholder="Tambahkan komentar..." autocomplete="off" />
+            <button type="submit" aria-label="Kirim komentar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6.5L4 12Z" /></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
     <script src="../aset/js/peran.js"></script>
+    <script src="artist-page.js"></script>
   </body>
 </html>
