@@ -13,7 +13,7 @@
     <aside class="sidebar">
       <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo Selasar" />
       <a href="../home-page/home.html" title="Beranda"><img src="../aset/icon-navbar/beranda.svg" alt="Beranda" /></a>
-      <a href="artist-page.html" title="Artist Page"><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page" /></a>
+      <a href="../artist-page/artist-page.html" title="Artist Page"><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page" /></a>
       <a href="map.html" title="Peta" aria-current="page"><img src="../aset/icon-navbar/maps.svg" alt="Peta" /></a>
       <a href="#" title="Komunitas"><img src="../aset/icon-navbar/komunitas.svg" alt="Komunitas" /></a>
       <a href="#" title="Notifikasi"><img src="../aset/icon-navbar/notif.svg" alt="Notifikasi" /></a>
@@ -43,115 +43,88 @@
           </ul>
         </div>
       </header>
-<nav class="category-bar" aria-label="Kategori event">
-  <button type="button" class="chip active" data-filter="all">Semua</button>
-  <button type="button" class="chip" data-filter="pameran">Pameran</button>
-  <button type="button" class="chip" data-filter="festival">Festival</button>
-  <button type="button" class="chip" data-filter="pertunjukan">Pertunjukan</button>
-  <button type="button" class="chip" data-filter="talkshow">Talkshow</button>
-  <button type="button" class="chip" data-filter="musik">Musik</button>
-  <button type="button" class="chip" data-filter="film">Film &amp; Media</button>
-</nav>
+
+      <nav class="category-bar" aria-label="Kategori event">
+        <button type="button" class="chip" data-filter="pameran">Pameran</button>
+        <button type="button" class="chip" data-filter="teater">Teater</button>
+        <button type="button" class="chip" data-filter="festival">Festival</button>
+
+        <button type="button" class="chip" data-filter="lokakarya">Lokakarya</button>
+        <button type="button" class="chip" data-filter="musikal">Musikal</button>
+        <button type="button" class="chip" data-filter="talkshow">Talkshow</button>
+        <button type="button" class="chip" data-filter="workshop">Workshop</button>
+      </nav>
 
       <section class="location-content">
-  <div class="map-container">
-   <iframe>
-     class="map-frame"
-      title="Peta lokasi event"
-      src="https://maps.google.com/maps?q=Museum+Fatahillah+Kota+Tua+Jakarta&amp;z=15&amp;output=embed"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      allowfullscreen
-  </iframe>
+        <div class="map-container">
+          <img src="img/map.png" alt="Peta lokasi event" class="map-image" />
 
-        <!--event-->
+          <div class="map-pin pin-one">
+            <img src="img/event-festival-kota-tua.jpg" alt="Lokasi Festival Kota Tua" />
+          </div>
+
+          <div class="map-pin pin-two">
+            <img src="img/event-beranda-bersama.jpg" alt="Lokasi Pameran Seni Visual" />
+          </div>
+
+          <div class="location-marker">
+            <span></span>
+          </div>
+        </div>
+
         <div class="event-list">
-  <p class="event-count">
-    <span data-jumlah>6</span> event ditemukan
-  </p>
-          <!-- EVENT 1 -->
-          <article
-  class="event-card is-active"
-  data-category="festival"
-  data-query="Museum Fatahillah Kota Tua Jakarta"
-  tabindex="0">
+          <article class="event-card" data-category="musikal">
+            <div class="event-info">
+              <span class="event-category"> Pertunjukan </span>
 
-  <img src="img/event-festival-kota-tua.jpg"
-       alt="Festival Kota Tua"
-       class="event-thumbnail"
-       loading="lazy" />
+              <h2>Musikal Perahu Kertas</h2>
 
-  <div class="event-info">
-    <div class="event-head">
-      <h2>Festival Kota Tua</h2>
-      <span class="event-category">Festival</span>
-    </div>
+              <div class="event-meta">
+                <div class="event-detail">
+                  <span class="detail-icon">▦</span>
+                  <p>30 Januari - 15 Februari 2026</p>
+                </div>
 
-    <ul class="event-meta">
-      <!-- Informasi tanggal, lokasi, dan harga -->
-    </ul>
+                <div class="event-detail">
+                  <span class="detail-icon">♦</span>
+                  <p>Ciputra Artpreneur Theatre, Jakarta Selatan</p>
+                </div>
 
-    <div class="event-actions">
-      <button type="button" class="btn-peta" data-lihat-peta>
-        Lihat di peta
-      </button>
+                <div class="event-detail">
+                  <span class="detail-icon">◆</span>
+                  <p>Rp 299.000 - Rp 999.000</p>
+                </div>
+              </div>
+            </div>
 
-      <a href="../home-page/detail-event/detail-event.html"
-         class="btn-detail">
-        Detail event
-      </a>
-    </div>
-  </div>
-</article>
+            <img src="img/event-festival-kota-tua.jpg" alt="Musikal Perahu Kertas" class="event-thumbnail" />
+          </article>
 
           <article class="event-card" data-category="pameran festival">
             <div class="event-info">
-              <span class="event-category">Pameran</span>
+              <span class="event-category"> Pameran </span>
 
-              <h2>Pameran & Festival Seni Visual</h2>
+              <h2>Pameran &amp; Festival Seni Visual</h2>
 
-              <div class="event-detail">
-                <span class="detail-icon">▦</span>
-                <p>Berakhir pada 26 Maret 2026</p>
+              <div class="event-meta">
+                <div class="event-detail">
+                  <span class="detail-icon">▦</span>
+                  <p>Berakhir pada 26 Maret 2026</p>
+                </div>
+
+                <div class="event-detail">
+                  <span class="detail-icon">♦</span>
+                  <p>Museum Bahari, Jakarta Utara</p>
+                </div>
+
+                <div class="event-detail">
+                  <span class="detail-icon">◆</span>
+                  <p>Rp 2.000 - Rp 5.000</p>
+                </div>
               </div>
-
-              <div class="event-detail">
-                <span class="detail-icon">♦</span>
-                <p>Museum Bahari, Jakarta Utara</p>
-              </div>
-
-              <div class="event-detail">
-                <span class="detail-icon">◆</span>
-                <p>Rp 2.000 - Rp 5.000</p>
-              </div>
-              <div class="map-info" aria-live="polite">
-  <img src="img/event-festival-kota-tua.jpg"
-       alt=""
-       data-info-gambar />
-
-  <div>
-    <span class="event-category" data-info-kategori>
-      Festival
-    </span>
-
-    <h3 data-info-judul>Festival Kota Tua</h3>
-
-    <p data-info-lokasi>Kota Tua, Jakarta</p>
-  </div>
-<p class="event-empty" hidden>
-  Belum ada event untuk pencarian ini.
-</p>
-  <a class="btn-rute"
-     href="https://www.google.com/maps/search/?api=1&amp;query=Museum+Fatahillah+Kota+Tua+Jakarta"
-     target="_blank"
-     rel="noopener"
-     data-info-rute>
-    Buka di Google Maps
-  </a>
-</div>
             </div>
 
-            <img src="images/museum-bahari.jpg" alt="Pameran Seni Visual" class="event-thumbnail" />
+            <img src="img/event-beranda-bersama.jpg" alt="Pameran Seni Visual" class="event-thumbnail" />
           </article>
         </div>
       </section>
