@@ -9,20 +9,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Kalau sidebar kamu punya CSS sendiri, link di sini juga -->
   <link rel="stylesheet" href="community-style.css">
 </head>
 <body class="page-komunitas">
 
 <div class="app-shell">
 
-  <!-- ============================================================
-       SIDEBAR: tempel sidebar kamu yang sudah jadi di sini.
-       Bungkus dengan <aside class="sidebar"> ... </aside>
-       Lebar kolom diatur lewat --sidebar-w di komunitas.css
-       ============================================================ -->
   <aside class="sidebar" aria-label="Navigasi utama">
-    <!-- sidebar kamu -->
      <aside class="sidebar">
       <img src="../img/logo_selasar.png" alt="Logo" />
       <a href="#"><img src="../img/beranda.png" alt="Pengaturan" width="30" /></a>
@@ -39,8 +32,6 @@
   </aside>
 
   <main class="main" id="konten">
-
-    <!-- Search komunitas -->
     <header class="topbar">
       <h1 class="visually-hidden">Komunitas</h1>
 
@@ -58,8 +49,6 @@
     </header>
 
     <div class="layout">
-
-      <!-- ========== KOLOM 1: daftar komunitas ========== -->
       <section class="panel panel--list" aria-labelledby="judulDaftar">
         <h2 class="panel__title" id="judulDaftar">Komunitas</h2>
 
@@ -127,7 +116,6 @@
         <p class="empty" id="kosongKomunitas" hidden>Komunitas tidak ditemukan. Coba kata kunci lain.</p>
       </section>
 
-      <!-- ========== KOLOM 2: detail komunitas + postingan ========== -->
       <section class="panel panel--detail" aria-labelledby="namaDetail" aria-live="polite">
 
         <figure class="banner">
@@ -175,7 +163,6 @@
         </article>
       </section>
 
-      <!-- ========== KOLOM 3: hashtag populer ========== -->
       <aside class="panel panel--tags" aria-labelledby="judulHashtag">
         <h2 class="panel__title" id="judulHashtag">Hashtag populer komunitas</h2>
 
