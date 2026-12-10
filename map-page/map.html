@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lokasi Event - Selasar</title>
+    <link rel="stylesheet" href="../aset/css/sidebar.css" />
+    <link rel="stylesheet" href="../aset/css/topbar.css" />
+    <link rel="stylesheet" href="map.css" />
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo Selasar" />
+      <a href="../home-page/home.html" title="Beranda"><img src="../aset/icon-navbar/beranda.svg" alt="Beranda" /></a>
+      <a href="artist-page.html" title="Artist Page"><img src="../aset/icon-navbar/artistpage.svg" alt="Artist Page" /></a>
+      <a href="map.html" title="Peta" aria-current="page"><img src="../aset/icon-navbar/maps.svg" alt="Peta" /></a>
+      <a href="#" title="Komunitas"><img src="../aset/icon-navbar/komunitas.svg" alt="Komunitas" /></a>
+      <a href="#" title="Notifikasi"><img src="../aset/icon-navbar/notif.svg" alt="Notifikasi" /></a>
+      <a href="#" title="Pengaturan"><img src="../aset/icon-navbar/setting.svg" alt="Pengaturan" /></a>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <form class="search-box" role="search">
+          <span class="icon-search"></span>
+          <input type="search" name="q" placeholder="Cari acara yang ingin kamu kunjungi" aria-label="Cari acara" />
+          <button type="button" class="icon-camera" aria-label="Cari lewat gambar"></button>
+          <button type="button" class="icon-mic" aria-label="Cari lewat suara"></button>
+        </form>
+
+        <div class="profile-menu">
+          <a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html" aria-label="Profil saya">
+            <img src="img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator" />
+          </a>
+          <button type="button" class="icon-chevron" aria-label="Menu profil" aria-haspopup="true"></button>
+          <ul class="profile-dropdown">
+            <li>
+              <a href="../profile/profil-kreator.html" data-profil-link data-profil-warga="../profile/profil-warga.html">Profil Saya</a>
+            </li>
+            <li><a href="#">Disimpan</a></li>
+            <li><a href="../landing-page/landing-page.html">Keluar</a></li>
+          </ul>
+        </div>
+      </header>
+<nav class="category-bar" aria-label="Kategori event">
+  <button type="button" class="chip active" data-filter="all">Semua</button>
+  <button type="button" class="chip" data-filter="pameran">Pameran</button>
+  <button type="button" class="chip" data-filter="festival">Festival</button>
+  <button type="button" class="chip" data-filter="pertunjukan">Pertunjukan</button>
+  <button type="button" class="chip" data-filter="talkshow">Talkshow</button>
+  <button type="button" class="chip" data-filter="musik">Musik</button>
+  <button type="button" class="chip" data-filter="film">Film &amp; Media</button>
+</nav>
+
+      <section class="location-content">
+  <div class="map-container">
+   <iframe>
+     class="map-frame"
+      title="Peta lokasi event"
+      src="https://maps.google.com/maps?q=Museum+Fatahillah+Kota+Tua+Jakarta&amp;z=15&amp;output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+  </iframe>
+
+        <!--event-->
+        <div class="event-list">
+  <p class="event-count">
+    <span data-jumlah>6</span> event ditemukan
+  </p>
+          <!-- EVENT 1 -->
+          <article
+  class="event-card is-active"
+  data-category="festival"
+  data-query="Museum Fatahillah Kota Tua Jakarta"
+  tabindex="0">
+
+  <img src="img/event-festival-kota-tua.jpg"
+       alt="Festival Kota Tua"
+       class="event-thumbnail"
+       loading="lazy" />
+
+  <div class="event-info">
+    <div class="event-head">
+      <h2>Festival Kota Tua</h2>
+      <span class="event-category">Festival</span>
+    </div>
+
+    <ul class="event-meta">
+      <!-- Informasi tanggal, lokasi, dan harga -->
+    </ul>
+
+    <div class="event-actions">
+      <button type="button" class="btn-peta" data-lihat-peta>
+        Lihat di peta
+      </button>
+
+      <a href="../home-page/detail-event/detail-event.html"
+         class="btn-detail">
+        Detail event
+      </a>
+    </div>
+  </div>
+</article>
+
+          <article class="event-card" data-category="pameran festival">
+            <div class="event-info">
+              <span class="event-category">Pameran</span>
+
+              <h2>Pameran & Festival Seni Visual</h2>
+
+              <div class="event-detail">
+                <span class="detail-icon">▦</span>
+                <p>Berakhir pada 26 Maret 2026</p>
+              </div>
+
+              <div class="event-detail">
+                <span class="detail-icon">♦</span>
+                <p>Museum Bahari, Jakarta Utara</p>
+              </div>
+
+              <div class="event-detail">
+                <span class="detail-icon">◆</span>
+                <p>Rp 2.000 - Rp 5.000</p>
+              </div>
+              <div class="map-info" aria-live="polite">
+  <img src="img/event-festival-kota-tua.jpg"
+       alt=""
+       data-info-gambar />
+
+  <div>
+    <span class="event-category" data-info-kategori>
+      Festival
+    </span>
+
+    <h3 data-info-judul>Festival Kota Tua</h3>
+
+    <p data-info-lokasi>Kota Tua, Jakarta</p>
+  </div>
+<p class="event-empty" hidden>
+  Belum ada event untuk pencarian ini.
+</p>
+  <a class="btn-rute"
+     href="https://www.google.com/maps/search/?api=1&amp;query=Museum+Fatahillah+Kota+Tua+Jakarta"
+     target="_blank"
+     rel="noopener"
+     data-info-rute>
+    Buka di Google Maps
+  </a>
+</div>
+            </div>
+
+            <img src="images/museum-bahari.jpg" alt="Pameran Seni Visual" class="event-thumbnail" />
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="map.js"></script>
+  </body>
+</html>
