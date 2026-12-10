@@ -114,8 +114,6 @@ pasangFilter(document.querySelector(".topbar .search-box input"), document.query
 pasangFilter("cariHashtag", "formCariHashtag", ".tag", "kosongHashtag",
   (el) => el.querySelector(".tag__name").textContent);
 
-// Kalau gambar gagal dimuat (path salah / file belum ada), sembunyikan ikon "gambar rusak"
-// supaya kotaknya tetap rapi dengan warna latar. Cek path di komunitas.js & komunitas.html.
 function sembunyikanGambarRusak(img) {
   img.style.visibility = "hidden";
 }
