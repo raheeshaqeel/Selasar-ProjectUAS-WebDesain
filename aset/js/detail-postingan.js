@@ -6,14 +6,12 @@ const formKomentar = document.getElementById("formKomentar");
 const inputKomentar = document.getElementById("inputKomentar");
 const detailKomentar = document.getElementById("detailKomentar");
 
-// 1. Ganti gambar otomatis dari URL (?img=...) saat buka detail-karya.html
 const params = new URLSearchParams(window.location.search);
 const imgUrl = params.get("img");
 if (imgUrl && detailGambar) {
   detailGambar.src = imgUrl;
 }
 
-// 2. Klik kartu karya di profil-kreator.html -> buka modal atau pindah ke detail-karya.html
 document.querySelectorAll(".karya-item").forEach((item) => {
   item.style.cursor = "pointer";
   item.addEventListener("click", (e) => {
@@ -30,7 +28,6 @@ document.querySelectorAll(".karya-item").forEach((item) => {
   });
 });
 
-// 3. Klik area gelap di luar kartu -> tutup modal / kembali ke profil
 if (detailPostingan) {
   detailPostingan.addEventListener("click", (e) => {
     if (e.target === detailPostingan) {
@@ -45,7 +42,6 @@ if (detailPostingan) {
   });
 }
 
-// 4. Buka & tutup menu titik tiga
 if (btnTitik && menuOpsi) {
   btnTitik.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -57,7 +53,6 @@ if (btnTitik && menuOpsi) {
   });
 }
 
-// 5. Tambah komentar baru saat form dikirim
 if (formKomentar && inputKomentar && detailKomentar) {
   formKomentar.addEventListener("submit", (e) => {
     e.preventDefault();
