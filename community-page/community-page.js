@@ -58,7 +58,6 @@ function tampilkanDetail(id) {
 
   kartu.forEach((c) => c.classList.toggle("is-active", c.dataset.id === id));
 
-  // samakan status tombol ikuti di detail dengan kartunya
   const tombolKartu = document.querySelector(`.community-card[data-id="${id}"] [data-follow]`);
   setFollow($("btnFollowDetail"), tombolKartu.getAttribute("aria-pressed") === "true", true);
 }
@@ -67,7 +66,6 @@ kartu.forEach((c) => {
   c.querySelector(".community-card__select").addEventListener("click", () => tampilkanDetail(c.dataset.id));
 });
 
-// Tombol ikuti (kartu & detail tetap sinkron)
 function setFollow(btn, aktif, detail = false) {
   btn.setAttribute("aria-pressed", String(aktif));
   btn.textContent = aktif ? "Mengikuti" : (detail ? "+ Ikuti" : "Ikuti");
@@ -88,7 +86,6 @@ document.querySelectorAll("[data-follow]").forEach((btn) => {
   });
 });
 
-// Filter pencarian
 function pasangFilter(inputRef, formRef, itemSelector, kosongId, ambilTeks) {
   const ambil = (ref) => (typeof ref === "string" ? $(ref) : ref);
   const input = ambil(inputRef);
@@ -114,13 +111,12 @@ pasangFilter(document.querySelector(".topbar .search-box input"), document.query
 pasangFilter("cariHashtag", "formCariHashtag", ".tag", "kosongHashtag",
   (el) => el.querySelector(".tag__name").textContent);
 
-// Kalau gambar gagal dimuat (path salah / file belum ada), sembunyikan ikon "gambar rusak"
-// supaya kotaknya tetap rapi dengan warna latar. Cek path di komunitas.js & komunitas.html.
 function sembunyikanGambarRusak(img) {
   img.style.visibility = "hidden";
 }
-document.querySelectorAll("img").forEach((img) => {
-  if (img.complete && img.naturalWidth === 0) sembunyikanGambarRusak(img);
-  img.addEventListener("error", () => sembunyikanGambarRusak(img));
+document.querySelectorAll(".community-card__thumb, .banner img, .post__avatar, .post__media").forEach((img) => {
+  const sembunyikan = () => { img.style.visibility = "hidden"; };
+  if (img.complete && img.naturalWidth === 0) sembunyikan();
+  img.addEventListener("error", sembunyikan);
   img.addEventListener("load", () => { img.style.visibility = ""; });
 });
