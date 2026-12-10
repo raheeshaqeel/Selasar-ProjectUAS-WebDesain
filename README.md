@@ -1,5 +1,3 @@
-MD
-
 # Selasar
 
 Website informasi dan apresiasi seni lokal untuk **Warga** (penikmat seni) dan **Kreator** (seniman). Project UAS Web Desain, Kelompok 2, TMD 3B, Politeknik Negeri Jakarta.
