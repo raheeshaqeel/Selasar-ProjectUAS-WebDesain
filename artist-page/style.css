@@ -1,6 +1,7 @@
 :root {
     --bg: #121212;
     --surface: #18181b;
+    --panel: #161616;
     --line: #2e2e33;
     --text: #ffffff;
     --muted: #a1a1aa;
@@ -35,7 +36,6 @@ body {
     min-height: 100vh;
 }
 
-
 main { grid-area: main; padding: 24px; max-width: 1200px; width: 100%; min-width: 0; margin: 0 auto; }
 
 footer {
@@ -49,23 +49,7 @@ footer {
 footer ul { display: flex; gap: 20px; }
 footer a:hover { color: var(--text); }
 
-/* ===== Tombol Follow (dipakai di kedua halaman) ===== */
-.btn-follow {
-    padding: 10px 28px; border-radius: 999px; cursor: pointer;
-    background: var(--grad); color: #fff; border: 1px solid transparent;
-    font-size: 14px; font-weight: 600;
-    transition: opacity .2s, background .2s;
-}
-.btn-follow:hover { opacity: .85; }
-.btn-follow[aria-pressed="true"] {
-    background:
-        linear-gradient(var(--surface), var(--surface)) padding-box,
-        var(--grad) border-box;
-    color: #d4d4d8;
-}
-.btn-follow-sm { padding: 6px 16px; font-size: 13px; }
-
-/* ===== Galeri masonry (artist-page.html) ===== */
+/* ===== Galeri masonry ===== */
 section[aria-label="Galeri Karya"] .gallery-grid {
     columns: 4 220px;
     column-gap: 16px;
@@ -95,12 +79,15 @@ section[aria-label="Galeri Karya"] figcaption {
     padding: 8px 6px 8px 12px; font-size: 12px; color: #d4d4d8;
 }
 section[aria-label="Galeri Karya"] figcaption > a:hover { color: #fff; text-decoration: underline; }
-.card-menu-btn {
+.gallery-empty { padding: 60px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* ===== Menu titik tiga (kartu galeri & pop-up) ===== */
+.card-menu-btn, .modal-more-btn {
     display: grid; place-items: center; width: 26px; height: 26px;
     border: 0; border-radius: 50%; background: none; cursor: pointer; color: #d4d4d8;
 }
-.card-menu-btn:hover { background: #333338; color: #fff; }
-.card-menu-btn svg { width: 16px; height: 16px; fill: currentColor; }
+.card-menu-btn:hover, .modal-more-btn:hover { background: #333338; color: #fff; }
+.card-menu-btn svg, .modal-more-btn svg { width: 16px; height: 16px; fill: currentColor; }
 .card-menu {
     position: absolute; right: 6px; bottom: calc(100% - 4px); z-index: 5;
     min-width: 150px; padding: 6px;
@@ -108,17 +95,30 @@ section[aria-label="Galeri Karya"] figcaption > a:hover { color: #fff; text-deco
     background: linear-gradient(#18181b, #18181b) padding-box, var(--grad) border-box;
     box-shadow: 0 10px 30px rgba(0,0,0,.5);
 }
+.card-menu[hidden] { display: none; }
 .card-menu button {
-    width: 100%; padding: 7px 10px; text-align: left; font-size: 13px;
+    width: 100%; padding: 7px 10px; text-align: left; font-size: 13px; white-space: nowrap;
     background: none; border: 0; border-radius: 6px; cursor: pointer; color: #e4e4e7;
 }
 .card-menu button:hover { background: #27272a; color: #fff; }
-.gallery-empty { padding: 60px 0; text-align: center; color: var(--muted); font-size: 14px; }
 
-/* ===== Pop-up detail karya ===== */
+/* ===== Muat lebih banyak ===== */
+section[aria-label="Navigasi Halaman"] { display: flex; justify-content: center; margin-top: 44px; }
+section[aria-label="Navigasi Halaman"] button {
+    padding: 12px 32px; border-radius: 999px; cursor: pointer;
+    background: var(--grad); color: #fff; border: 0;
+    font-size: 14px; font-weight: 600;
+    transition: opacity .2s;
+}
+section[aria-label="Navigasi Halaman"] button:hover { opacity: .85; }
+section[aria-label="Navigasi Halaman"] button:disabled { opacity: .5; cursor: default; }
+
+/* =====================================================================
+   POP-UP DETAIL KARYA
+   Kiri: gambar karya. Kanan: nama artist, deskripsi + komentar, aksi, form.
+   ===================================================================== */
 .karya-modal {
-    width: min(1040px, calc(100vw - 48px));
-    max-height: calc(100vh - 48px);
+    width: min(960px, calc(100vw - 48px));
     margin: auto; padding: 0;
     background: transparent; border: 0; color: var(--text);
     overflow: visible;
@@ -126,226 +126,156 @@ section[aria-label="Galeri Karya"] figcaption > a:hover { color: #fff; text-deco
 .karya-modal::backdrop { background: rgba(8, 8, 10, .72); backdrop-filter: blur(3px); }
 .karya-modal[open] { animation: muncul .22s ease; }
 @keyframes muncul { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+body.modal-terbuka { overflow: hidden; }
+
 .modal-close {
-    position: absolute; top: -14px; right: -14px; z-index: 2;
-    display: grid; place-items: center; width: 36px; height: 36px;
+    position: absolute; top: -14px; right: -14px; z-index: 3;
+    display: grid; place-items: center; width: 34px; height: 34px;
     border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
     background: var(--surface); color: #fff;
 }
 .modal-close:hover { background: #27272a; }
-.modal-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.modal-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
 .modal-body {
-    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, 1fr);
-    height: min(640px, calc(100vh - 48px));
-    border-radius: 18px; overflow: hidden;
-    background: #161618; border: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+    height: min(600px, calc(100vh - 48px));
+    border-radius: 16px; overflow: hidden;
+    background: var(--panel);
     box-shadow: 0 30px 80px rgba(0,0,0,.6);
 }
-.modal-art { display: flex; align-items: center; justify-content: center; background: #0d0d0f; min-height: 0; }
-.modal-art img { width: 100%; height: 100%; object-fit: contain; }
-.modal-panel { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); }
-.modal-head {
-    display: flex; align-items: center; gap: 10px;
-    padding: 14px 16px; border-bottom: 1px solid var(--line);
-    border-image: var(--grad) 1; border-width: 0 0 1px; border-style: solid;
+
+/* ---- Kiri: gambar ---- */
+.modal-art {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 0; background: #f4f4f4;
 }
-.modal-head img, .modal-caption > img, .modal-komentar img {
+.modal-art img { width: 100%; height: 100%; object-fit: cover; }
+.modal-dots {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    display: flex; gap: 6px;
+}
+.modal-dots[hidden] { display: none; }
+.modal-dots button {
+    width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(255,255,255,.55); box-shadow: 0 0 3px rgba(0,0,0,.4);
+}
+.modal-dots button[aria-current="true"] { background: #fff; }
+
+/* ---- Kanan: panel ---- */
+.modal-panel { display: flex; flex-direction: column; min-height: 0; }
+
+/* Garis gradasi di bawah header dan di atas form komentar */
+.modal-head, .modal-form { position: relative; }
+.modal-head::after, .modal-form::before {
+    content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: var(--grad);
+}
+.modal-head::after { bottom: 0; }
+.modal-form::before { top: 0; }
+
+.modal-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+}
+.modal-head > img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.modal-head strong { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; }
+.modal-more { position: relative; }
+.modal-more-btn { width: 30px; height: 30px; color: #fff; }
+.modal-more-btn svg { width: 18px; height: 18px; }
+.modal-menu { top: calc(100% + 4px); bottom: auto; right: 0; }
+
+/* Deskripsi + komentar */
+.modal-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 16px; }
+.modal-komentar { display: flex; flex-direction: column; gap: 22px; }
+.modal-komentar article { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; }
+.modal-komentar article > img {
     width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; object-fit: cover;
 }
-.modal-head div { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-.modal-head strong { font-size: 14px; }
-.modal-head span { font-size: 12px; color: var(--muted); }
-.modal-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 18px; }
-.modal-caption, .modal-komentar article { display: flex; gap: 10px; font-size: 13px; }
-.modal-caption strong, .modal-komentar strong { font-size: 13px; margin-right: 4px; }
+.komentar-isi { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.komentar-isi p { color: #e4e4e7; }
+.komentar-isi strong { font-weight: 600; color: #fff; margin-right: 6px; }
 .modal-judul { color: #d4d4d8; }
-.modal-caption p + p { margin-top: 4px; color: #e4e4e7; }
-.modal-komentar { display: flex; flex-direction: column; gap: 16px; }
-.modal-komentar p { color: #e4e4e7; }
-.modal-komentar small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
-.modal-actions { padding: 6px 12px 10px; border-top: 1px solid var(--line); }
-.modal-actions .karya-actions { margin-top: 0; }
-.modal-actions .karya-date { padding-left: 10px; }
-.modal-detail-link { display: inline-block; margin: 4px 0 0 10px; font-size: 12px; color: var(--muted); }
-.modal-detail-link:hover { color: #fff; }
-.modal-form {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 16px; border-top: 1px solid var(--line);
+.komentar-desk { margin-top: 8px; line-height: 1.6; }
+.komentar-isi small {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    margin-top: 6px; font-size: 11px; color: var(--muted);
 }
-.modal-form input {
-    flex: 1; min-width: 0; padding: 8px 0; font-size: 14px;
-    background: none; border: 0; outline: 0;
+.komentar-isi small span:empty { display: none; }
+.komentar-balas {
+    padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: 11px; font-weight: 600; color: var(--muted);
 }
-.modal-form input::placeholder { color: var(--muted); }
-.modal-form button {
-    display: grid; place-items: center; width: 36px; height: 36px;
-    border: 0; border-radius: 50%; cursor: pointer; background: var(--grad); color: #fff;
+.komentar-balas:hover { color: #fff; }
+.komentar-hati {
+    flex-shrink: 0; align-self: center;
+    display: grid; place-items: center; width: 24px; height: 24px;
+    padding: 0; border: 0; background: none; cursor: pointer; color: #a1a1aa;
 }
-.modal-form button svg { width: 18px; height: 18px; fill: currentColor; }
-body.modal-terbuka { overflow: hidden; }
-
-/* Muat lebih banyak */
-section[aria-label="Navigasi Halaman"] { display: flex; justify-content: center; margin-top: 44px; }
-
-/* ===== Halaman Detail ===== */
-main:has(> section[aria-label="Detail Karya"]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
-    grid-template-areas:
-        "top top"
-        "back back"
-        "detail panel"
-        "lainnya lainnya";
-    gap: 0 28px;
-    align-items: start;
-}
-main:has(> section[aria-label="Detail Karya"]) > .topbar { grid-area: top; }
-.back-link {
-    grid-area: back; justify-self: start;
-    margin-bottom: 16px; font-size: 14px; color: var(--muted);
-}
-.back-link:hover { color: var(--text); }
-
-/* Karya utama */
-section[aria-label="Detail Karya"] { grid-area: detail; }
-.artwork-frame {
-    display: flex; align-items: center; justify-content: center;
-    background: #0d0d0f;
-    border: 1px solid var(--line); border-radius: 20px;
-    overflow: hidden;
-}
-.artwork-frame img {
-    width: 100%; max-height: 82vh; object-fit: contain;
-    color: var(--muted); font-size: 13px;
-}
-
-/* Panel kanan */
-.detail-panel {
-    grid-area: panel;
-    position: sticky; top: 24px;
-    display: flex; flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line); border-radius: 20px;
-    overflow: hidden;
-}
-section[aria-label="Info Karya"] { padding: 20px 20px 16px; border-bottom: 1px solid var(--line); }
-.artist-mini { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.artist-mini img {
-    width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
-    padding: 2px; background: var(--grad);
-}
-.artist-mini div { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
-.artist-mini strong { font-size: 14px; }
-.artist-mini a:hover { text-decoration: underline; }
-.artist-mini span { font-size: 12px; color: var(--muted); }
-section[aria-label="Info Karya"] > header { margin-top: 16px; }
-.kategori-badge {
-    display: inline-block; padding: 3px 12px; font-size: 12px; font-weight: 600;
-    border-radius: 999px; border: 1px solid transparent;
-    background: linear-gradient(#262235, #262235) padding-box, var(--grad) border-box;
-}
-section[aria-label="Info Karya"] h1 { margin-top: 8px; font-size: 26px; font-weight: 700; line-height: 1.2; }
-.karya-desc { margin-top: 8px; font-size: 14px; color: #d4d4d8; }
+.komentar-hati svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.komentar-hati:hover { color: #fff; }
+.komentar-hati[aria-pressed="true"] { color: #e7805f; }
+.komentar-hati[aria-pressed="true"] svg { fill: var(--oranye); }
 
 /* Tombol aksi */
-.karya-actions { display: flex; align-items: center; gap: 4px; margin-top: 16px; }
+.modal-actions { padding: 8px 12px 12px; }
+.karya-actions { display: flex; align-items: center; gap: 4px; }
 .action-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 10px; font-size: 13px; cursor: pointer;
-    background: none; border: 0; border-radius: 999px; color: #d4d4d8;
+    display: grid; place-items: center; width: 40px; height: 40px;
+    padding: 0; cursor: pointer;
+    background: none; border: 0; border-radius: 50%; color: #fff;
     transition: background .2s, color .2s, transform .15s;
 }
-.action-btn:hover { background: #26262b; color: #fff; }
-.action-btn:active { transform: scale(.92); }
+.action-btn:hover { background: #26262b; }
+.action-btn:active { transform: scale(.9); }
 .action-btn svg {
-    width: 22px; height: 22px; fill: none; stroke: currentColor;
+    width: 24px; height: 24px; fill: none; stroke: currentColor;
     stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
     transition: fill .2s, stroke .2s;
 }
+.action-btn[data-m-like] svg { fill: currentColor; }
 .action-bookmark { margin-left: auto; }
-.action-btn:is([data-like], [data-m-like])[aria-pressed="true"] { color: #e7805f; }
-.action-btn:is([data-like], [data-m-like])[aria-pressed="true"] svg { fill: var(--oranye); stroke: #e7805f; }
-.action-btn:is([data-bookmark], [data-m-bookmark])[aria-pressed="true"] { color: #8d8dff; }
-.action-btn:is([data-bookmark], [data-m-bookmark])[aria-pressed="true"] svg { fill: var(--ungu); stroke: #8d8dff; }
-.karya-date { margin-top: 6px; font-size: 12px; color: var(--muted); }
-
-/* Komentar */
-section[aria-label="Komentar"] {
-    display: flex; flex-direction: column; gap: 16px;
-    padding: 20px;
-}
-section[aria-label="Komentar"] h2 { font-size: 16px; font-weight: 700; }
-.komentar-list { display: flex; flex-direction: column; gap: 18px; max-height: 320px; overflow-y: auto; }
-section[aria-label="Komentar"] article > header {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 10px;
-    align-items: center;
-    margin-bottom: 4px;
-}
-section[aria-label="Komentar"] article > header img {
-    grid-row: 1 / 3;
-    width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
-    background: var(--line); font-size: 0;
-}
-section[aria-label="Komentar"] article strong { font-size: 14px; }
-section[aria-label="Komentar"] article time { font-size: 12px; color: var(--muted); }
-section[aria-label="Komentar"] article p { font-size: 14px; padding-left: 46px; color: #e4e4e7; }
+.action-btn[data-m-like][aria-pressed="true"] { color: #e7805f; }
+.action-btn[data-m-bookmark][aria-pressed="true"] { color: #8d8dff; }
+.action-btn[data-m-bookmark][aria-pressed="true"] svg { fill: var(--ungu); }
+.karya-date { padding-left: 12px; font-size: 11px; color: var(--muted); }
 
 /* Form komentar */
-section[aria-label="Komentar"] form {
-    display: flex; flex-direction: column; gap: 8px;
-    padding-top: 16px; border-top: 1px solid var(--line);
+.modal-form {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px 14px;
 }
-section[aria-label="Komentar"] label { font-size: 13px; font-weight: 600; }
-section[aria-label="Komentar"] textarea {
-    width: 100%; padding: 10px 12px; resize: vertical;
-    background: var(--bg);
-    border: 1px solid var(--line); border-radius: 8px;
-    outline: 0; transition: border-color .2s, box-shadow .2s;
+.modal-form input {
+    flex: 1; min-width: 0; padding: 8px 0; font-size: 13px;
+    background: none; border: 0; outline: 0;
 }
-section[aria-label="Komentar"] textarea:focus { border-color: var(--muted); box-shadow: 0 0 0 4px var(--line); }
-section[aria-label="Komentar"] textarea::placeholder { color: var(--muted); }
+.modal-form input::placeholder { color: var(--muted); }
+.modal-emoji { position: relative; }
+.modal-emoji-btn, .modal-send {
+    display: grid; place-items: center; width: 34px; height: 34px;
+    padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: none; color: #fff;
+}
+.modal-emoji-btn:hover, .modal-send:hover { background: #26262b; }
+.modal-emoji-btn svg {
+    width: 24px; height: 24px; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.modal-send svg { width: 22px; height: 22px; fill: currentColor; }
+.emoji-list {
+    position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 5;
+    display: grid; grid-template-columns: repeat(4, 36px); gap: 2px; padding: 6px;
+    border: 1px solid transparent; border-radius: 12px;
+    background: linear-gradient(#18181b, #18181b) padding-box, var(--grad) border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+.emoji-list[hidden] { display: none; }
+.emoji-list button {
+    width: 36px; height: 36px; border: 0; border-radius: 8px;
+    background: none; cursor: pointer; font-size: 20px;
+}
+.emoji-list button:hover { background: #27272a; }
 
-/* Karya lainnya */
-section[aria-label="Karya Lainnya"] { grid-area: lainnya; margin-top: 48px; }
-section[aria-label="Karya Lainnya"] h2 { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
-section[aria-label="Karya Lainnya"] ul {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-}
-section[aria-label="Karya Lainnya"] a {
-    position: relative; display: block;
-    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-}
-section[aria-label="Karya Lainnya"] img {
-    width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-    background: var(--surface); color: var(--muted); font-size: 13px;
-    transition: transform .3s;
-}
-section[aria-label="Karya Lainnya"] a:hover img { transform: scale(1.04); }
-.lainnya-caption {
-    position: absolute; inset: auto 0 0 0;
-    padding: 28px 12px 10px; font-size: 12px; color: #d4d4d8;
-    background: linear-gradient(transparent, rgba(0, 0, 0, .85));
-}
-.lainnya-caption strong { display: block; font-size: 14px; color: #fff; }
-
-section[aria-label="Navigasi Halaman"] button,
-section[aria-label="Komentar"] form button {
-    padding: 12px 32px; border-radius: 999px; cursor: pointer;
-    background: var(--grad); color: #fff; border: 0;
-    font-size: 14px; font-weight: 600;
-    transition: opacity .2s;
-}
-section[aria-label="Komentar"] form button { align-self: flex-end; padding: 8px 22px; }
-section[aria-label="Navigasi Halaman"] button:hover,
-section[aria-label="Komentar"] form button:hover { opacity: .85; }
-section[aria-label="Navigasi Halaman"] button:disabled { opacity: .5; cursor: default; }
-
-/* Toast notifikasi kecil */
+/* ===== Toast notifikasi kecil ===== */
 .toast {
     position: fixed; left: 50%; bottom: 28px; z-index: 50;
     transform: translate(-50%, 12px);
@@ -357,25 +287,21 @@ section[aria-label="Navigasi Halaman"] button:disabled { opacity: .5; cursor: de
 }
 .toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
-
+/* ===== Responsive ===== */
 @media (max-width: 1024px) {
     main { padding: 32px; }
     footer { margin: 0 32px; }
     section[aria-label="Galeri Karya"] .gallery-grid { columns: 3; }
-    .modal-body { display: flex; flex-direction: column; height: auto; max-height: calc(100vh - 48px); overflow-y: auto; }
-    .modal-art, .modal-panel { flex: none; }
-    .modal-art { max-height: 55vh; }
-    .modal-art img { max-height: 55vh; }
-    .modal-panel { border-left: 0; }
-    .modal-scroll { overflow: visible; }
 
-    main:has(> section[aria-label="Detail Karya"]) {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "top" "back" "detail" "panel" "lainnya";
+    /* Pop-up: gambar di atas, panel di bawah */
+    .modal-body {
+        display: flex; flex-direction: column;
+        height: auto; max-height: calc(100vh - 48px); overflow-y: auto;
     }
-    .detail-panel { position: static; margin-top: 24px; }
-    .komentar-list { max-height: none; }
-    section[aria-label="Karya Lainnya"] ul { grid-template-columns: repeat(3, 1fr); }
+    .modal-art { flex: none; height: 55vh; }
+    .modal-art img { object-fit: contain; }
+    .modal-panel { flex: none; }
+    .modal-scroll { overflow: visible; }
 }
 
 @media (max-width: 640px) {
@@ -384,14 +310,14 @@ section[aria-label="Navigasi Halaman"] button:disabled { opacity: .5; cursor: de
         grid-template-areas: "main" "footer";
         grid-template-rows: 1fr auto;
     }
-
     main { padding: 20px 16px; }
     section[aria-label="Galeri Karya"] .gallery-grid { columns: 2; column-gap: 10px; }
     section[aria-label="Galeri Karya"] article { margin-bottom: 10px; }
-    .karya-modal { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; }
-    .modal-body { border-radius: 0; max-height: 100dvh; height: 100dvh; }
-    .modal-close { top: 10px; right: 10px; }
-    section[aria-label="Karya Lainnya"] ul { grid-template-columns: repeat(2, 1fr); }
     footer { margin: 0 16px; flex-direction: column; text-align: center; }
+
+    .karya-modal { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; }
+    .modal-body { border-radius: 0; height: 100dvh; max-height: 100dvh; }
+    .modal-art { height: 45vh; }
+    .modal-close { top: 10px; right: 10px; }
     .toast { bottom: 88px; }
 }
