@@ -1,229 +1,246 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Komunitas</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Komunitas</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="community-style.css">
-</head>
-<body class="page-komunitas">
+    <link rel="stylesheet" href="community-style.css" />
+  </head>
+  <body class="page-komunitas">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo" />
+        <a href="../home-page/home.html"> <img src="../aset/icon-navbar/beranda.svg" width="30" /></a>
+        <a href="../artist-page/artist-page.html" width="30"><img src="../aset/icon-navbar/artistpage.svg" width="30" /></a>
+        <a href="../map-page/map.html"><img src="../aset/icon-navbar/maps.svg" width="30" /></a>
+        <a href="../community-page/community-page.html"><img src="../aset/icon-navbar/komunitas.svg" width="30" /></a>
+        <a href="#"><img src="../aset/icon-navbar/notif.svg" width="30" /> </a>
+        <a href="#"><img src="../aset/icon-navbar/setting.svg" width="30" /> </a>
+      </aside>
 
-<div class="app-shell">
+      <main class="main" id="konten">
+        <header class="topbar">
+          <h1 class="visually-hidden">Komunitas</h1>
 
-  <aside class="sidebar" aria-label="Navigasi utama">
-      <img src="../aset/icon-navbar/logo_selasar.svg" alt="Logo" />
-      <a href="../home-page/home.html">
-        <img src="../aset/icon-navbar/beranda.svg" width="30" 
-        /></a>
-      <a href="../artist-page/artist-page.html" width="30"
-        ><img src="../aset/icon-navbar/artistpage.svg" width="30"
-      /></a>
-      <a href="../map-page/map.html"
-        ><img src="../aset/icon-navbar/maps.svg" width="30"
-      /></a>
-      <a href="../community-page/community-page.html"
-        ><img src="../aset/icon-navbar/komunitas.svg" width="30"
-      /></a>
-      <a href="#"
-        ><img src="../aset/icon-navbar/notif.svg" width="30" />
-      </a>
-      <a href="#"
-        ><img src="../aset/icon-navbar/setting.svg" width="30" />
-      </a>
-    </aside>
+          <form class="search-box" role="search">
+            <span class="icon-search"></span>
+            <input type="search" placeholder="Cari komunitas" aria-label="Cari komunitas" autocomplete="off" />
+            <button type="button" class="icon-camera" aria-label="Cari dengan gambar"></button>
+            <button type="button" class="icon-mic" aria-label="Cari dengan suara"></button>
+          </form>
 
-  <main class="main" id="konten">
-    <header class="topbar">
-      <h1 class="visually-hidden">Komunitas</h1>
+          <div class="profile-menu">
+            <img src="../artist-page/img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator" />
+            <button type="button" class="icon-chevron" aria-label="Buka menu profil"></button>
+          </div>
+        </header>
 
-      <form class="search-box" role="search">
-        <span class="icon-search"></span>
-        <input type="search" placeholder="Cari komunitas" aria-label="Cari komunitas" autocomplete="off">
-        <button type="button" class="icon-camera" aria-label="Cari dengan gambar"></button>
-        <button type="button" class="icon-mic" aria-label="Cari dengan suara"></button>
-      </form>
+        <div class="layout">
+          <section class="panel panel--list" aria-labelledby="judulDaftar">
+            <h2 class="panel__title" id="judulDaftar">Komunitas</h2>
 
-      <div class="profile-menu">
-        <img src="../artist-page/img/avatar.png" alt="Profil Pengguna" class="avatar is-kreator">
-        <button type="button" class="icon-chevron" aria-label="Buka menu profil"></button>
-      </div>
-    </header>
+            <ul class="community-list" id="daftarKomunitas">
+              <li class="community-card is-active" data-id="unica">
+                <button type="button" class="community-card__select" aria-label="Lihat komunitas Unity Canvas">
+                  <img class="community-card__thumb" src="./img-community/image 1.png" alt="" width="640" height="360" />
+                </button>
+                <div class="community-card__body">
+                  <div class="community-card__head">
+                    <h3 class="community-card__name">
+                      Unity Canvas
+                      <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi">
+                        <path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z" />
+                        <path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9" />
+                      </svg>
+                    </h3>
+                    <button type="button" class="btn btn--sm" data-follow aria-pressed="false">Ikuti</button>
+                  </div>
+                  <ul class="chips">
+                    <li class="chip">12 rb pengikut</li>
+                    <li class="chip">Komunitas menggambar</li>
+                  </ul>
+                </div>
+              </li>
 
-    <div class="layout">
-      <section class="panel panel--list" aria-labelledby="judulDaftar">
-        <h2 class="panel__title" id="judulDaftar">Komunitas</h2>
+              <li class="community-card" data-id="ruangrupa">
+                <button type="button" class="community-card__select" aria-label="Lihat komunitas ruangrupa">
+                  <img class="community-card__thumb community-card__thumb--light" src="./img-community/image 2.png" alt="" width="640" height="360" />
+                </button>
+                <div class="community-card__body">
+                  <div class="community-card__head">
+                    <h3 class="community-card__name">
+                      ruangrupa
+                      <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi">
+                        <path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z" />
+                        <path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9" />
+                      </svg>
+                    </h3>
+                    <button type="button" class="btn btn--sm" data-follow aria-pressed="false">Ikuti</button>
+                  </div>
+                  <ul class="chips">
+                    <li class="chip">10 rb pengikut</li>
+                    <li class="chip">Kolektif seni kontemporer</li>
+                  </ul>
+                </div>
+              </li>
 
-        <ul class="community-list" id="daftarKomunitas">
+              <li class="community-card" data-id="koma">
+                <button type="button" class="community-card__select" aria-label="Lihat komunitas Teater KOMA">
+                  <img class="community-card__thumb" src="./img-community/image 3.png" alt="" width="640" height="360" />
+                </button>
+                <div class="community-card__body">
+                  <div class="community-card__head">
+                    <h3 class="community-card__name">
+                      Teater KOMA
+                      <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi">
+                        <path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z" />
+                        <path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9" />
+                      </svg>
+                    </h3>
+                    <button type="button" class="btn btn--sm" data-follow aria-pressed="false">Ikuti</button>
+                  </div>
+                  <ul class="chips">
+                    <li class="chip">13 rb pengikut</li>
+                    <li class="chip">Komunitas seni teater</li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
 
-          <li class="community-card is-active" data-id="unica">
-            <button type="button" class="community-card__select" aria-label="Lihat komunitas Unity Canvas">
-              <img class="community-card__thumb" src="./img-community/image 1.png" alt="" width="640" height="360">
-            </button>
-            <div class="community-card__body">
-              <div class="community-card__head">
-                <h3 class="community-card__name">
-                  Unity Canvas
-                  <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi"><path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z"/><path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9"/></svg>
-                </h3>
-                <button type="button" class="btn btn--sm" data-follow aria-pressed="false">Ikuti</button>
-              </div>
-              <ul class="chips">
-                <li class="chip">12 rb pengikut</li>
-                <li class="chip">Komunitas menggambar</li>
-              </ul>
+            <p class="empty" id="kosongKomunitas" hidden>Komunitas tidak ditemukan. Coba kata kunci lain.</p>
+          </section>
+
+          <section class="panel panel--detail" aria-labelledby="namaDetail" aria-live="polite">
+            <figure class="banner">
+              <img id="bannerDetail" src="./img-community/image 1.png" alt="Banner komunitas Unity Canvas" />
+            </figure>
+
+            <div class="detail__head">
+              <h2 class="detail__name" id="namaDetail">Unity Canvas</h2>
+              <button type="button" class="btn btn--primary" id="btnFollowDetail" data-follow aria-pressed="false">+ Ikuti</button>
             </div>
-          </li>
 
-          <li class="community-card" data-id="ruangrupa">
-            <button type="button" class="community-card__select" aria-label="Lihat komunitas ruangrupa">
-              <img class="community-card__thumb community-card__thumb--light" src="./img-community/image 2.png" alt="" width="640" height="360">
-            </button>
-            <div class="community-card__body">
-              <div class="community-card__head">
-                <h3 class="community-card__name">
-                  ruangrupa
-                  <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi"><path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z"/><path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9"/></svg>
-                </h3>
-                <button type="button" class="btn btn--sm" data-follow aria-pressed="false">Ikuti</button>
-              </div>
-              <ul class="chips">
-                <li class="chip">10 rb pengikut</li>
-                <li class="chip">Kolektif seni kontemporer</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="community-card" data-id="koma">
-            <button type="button" class="community-card__select" aria-label="Lihat komunitas Teater KOMA">
-              <img class="community-card__thumb" src="./img-community/image 3.png" alt="" width="640" height="360">
-            </button>
-            <div class="community-card__body">
-              <div class="community-card__head">
-                <h3 class="community-card__name">
-                  Teater KOMA
-                  <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi"><path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z"/><path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9"/></svg>
-                </h3>
-                <button type="button" class="btn btn--sm" data-follow aria-pressed="false">Ikuti</button>
-              </div>
-              <ul class="chips">
-                <li class="chip">13 rb pengikut</li>
-                <li class="chip">Komunitas seni teater</li>
-              </ul>
-            </div>
-          </li>
-
-        </ul>
-
-        <p class="empty" id="kosongKomunitas" hidden>Komunitas tidak ditemukan. Coba kata kunci lain.</p>
-      </section>
-
-      <section class="panel panel--detail" aria-labelledby="namaDetail" aria-live="polite">
-
-        <figure class="banner">
-          <img id="bannerDetail" src="./img-community/image 1.png" alt="Banner komunitas Unity Canvas">
-        </figure>
-
-        <div class="detail__head">
-          <h2 class="detail__name" id="namaDetail">Unity Canvas</h2>
-          <button type="button" class="btn btn--primary" id="btnFollowDetail" data-follow aria-pressed="false">+ Ikuti</button>
-        </div>
-
-        <p class="detail__desc" id="deskripsiDetail">
-          Unica open member nih. Komunitasnya terbuka untuk siapa saja, di mana saja, kapan saja, dan tidak ada batasan umur. Jika ingin bertanya, silakan menaruh komentar di bawah postingan ini!
-        </p>
-
-        <ul class="chips chips--md">
-          <li class="chip" id="pengikutDetail">12,3 rb pengikut</li>
-          <li class="chip" id="kategoriDetail">Komunitas menggambar</li>
-        </ul>
-
-        <hr class="divider">
-
-        <h3 class="visually-hidden">Postingan</h3>
-        <article class="post">
-          <img class="post__avatar" id="avatarPost" src="./img-community/image 1.png" alt="" width="48" height="48">
-
-          <div class="post__main">
-            <header class="post__head">
-              <div class="post__who">
-                <span class="post__name" id="namaPost">Unity Canvas</span>
-                <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi"><path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z"/><path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9"/></svg>
-                <span class="post__meta"><span id="handlePost">@Unity_Canvas</span> • <time datetime="PT1H">1 j</time></span>
-              </div>
-              <button type="button" class="icon-btn" aria-label="Opsi postingan">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
-              </button>
-            </header>
-
-            <p class="post__text" id="teksPost">
+            <p class="detail__desc" id="deskripsiDetail">
               Unica open member nih. Komunitasnya terbuka untuk siapa saja, di mana saja, kapan saja, dan tidak ada batasan umur. Jika ingin bertanya, silakan menaruh komentar di bawah postingan ini!
             </p>
 
-            <img class="post__media" id="mediaPost" src="./img-community/image 1.png" alt="Poster open member Unica">
-          </div>
-        </article>
-      </section>
+            <ul class="chips chips--md">
+              <li class="chip" id="pengikutDetail">12,3 rb pengikut</li>
+              <li class="chip" id="kategoriDetail">Komunitas menggambar</li>
+            </ul>
 
-      <aside class="panel panel--tags" aria-labelledby="judulHashtag">
-        <h2 class="panel__title" id="judulHashtag">Hashtag populer komunitas</h2>
+            <hr class="divider" />
 
-        <form class="search search--sm" role="search" id="formCariHashtag">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="visually-hidden" for="cariHashtag">Cari hashtag</label>
-          <input type="search" id="cariHashtag" placeholder="Cari hashtag" autocomplete="off">
-        </form>
+            <h3 class="visually-hidden">Postingan</h3>
+            <article class="post">
+              <img class="post__avatar" id="avatarPost" src="./img-community/image 1.png" alt="" width="48" height="48" />
 
-        <ul class="tag-list" id="daftarHashtag">
-          <li class="tag">
-            <a class="tag__link" href="#">
-              <span class="tag__label">Sedang tren di komunitas global</span>
-              <span class="tag__name">#MenggambarDigital</span>
-            </a>
-            <button type="button" class="icon-btn" aria-label="Opsi hashtag #MenggambarDigital">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
-            </button>
-          </li>
-          <li class="tag">
-            <a class="tag__link" href="#">
-              <span class="tag__label">Sedang tren di Unica</span>
-              <span class="tag__name">#KolaborasiCheers</span>
-            </a>
-            <button type="button" class="icon-btn" aria-label="Opsi hashtag #KolaborasiCheers">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
-            </button>
-          </li>
-          <li class="tag">
-            <a class="tag__link" href="#">
-              <span class="tag__label">Sedang tren hari ini</span>
-              <span class="tag__name">#GrabUrCanvas</span>
-            </a>
-            <button type="button" class="icon-btn" aria-label="Opsi hashtag #GrabUrCanvas">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
-            </button>
-          </li>
-          <li class="tag">
-            <a class="tag__link" href="#">
-              <span class="tag__label">Tren populer</span>
-              <span class="tag__name">#1Day1Art</span>
-            </a>
-            <button type="button" class="icon-btn" aria-label="Opsi hashtag #1Day1Art">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
-            </button>
-          </li>
-        </ul>
+              <div class="post__main">
+                <header class="post__head">
+                  <div class="post__who">
+                    <span class="post__name" id="namaPost">Unity Canvas</span>
+                    <svg class="badge-verified" viewBox="0 0 24 24" role="img" aria-label="Terverifikasi">
+                      <path d="M12 2l2.4 2 3.1-.2.9 3 2.7 1.6-.9 3 .9 3-2.7 1.6-.9 3-3.1-.2L12 22l-2.4-2-3.1.2-.9-3-2.7-1.6.9-3-.9-3 2.7-1.6.9-3 3.1.2z" />
+                      <path class="check" d="m8.5 12.3 2.4 2.4 4.6-4.9" />
+                    </svg>
+                    <span class="post__meta"><span id="handlePost">@Unity_Canvas</span> • <time datetime="PT1H">1 j</time></span>
+                  </div>
+                  <button type="button" class="icon-btn" aria-label="Opsi postingan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="5" r="1.6" />
+                      <circle cx="12" cy="12" r="1.6" />
+                      <circle cx="12" cy="19" r="1.6" />
+                    </svg>
+                  </button>
+                </header>
 
-        <p class="empty" id="kosongHashtag" hidden>Hashtag tidak ditemukan.</p>
-      </aside>
+                <p class="post__text" id="teksPost">
+                  Unica open member nih. Komunitasnya terbuka untuk siapa saja, di mana saja, kapan saja, dan tidak ada batasan umur. Jika ingin bertanya, silakan menaruh komentar di bawah postingan ini!
+                </p>
 
+                <img class="post__media" id="mediaPost" src="./img-community/image 1.png" alt="Poster open member Unica" />
+              </div>
+            </article>
+          </section>
+
+          <aside class="panel panel--tags" aria-labelledby="judulHashtag">
+            <h2 class="panel__title" id="judulHashtag">Hashtag populer komunitas</h2>
+
+            <form class="search search--sm" role="search" id="formCariHashtag">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <label class="visually-hidden" for="cariHashtag">Cari hashtag</label>
+              <input type="search" id="cariHashtag" placeholder="Cari hashtag" autocomplete="off" />
+            </form>
+
+            <ul class="tag-list" id="daftarHashtag">
+              <li class="tag">
+                <a class="tag__link" href="#">
+                  <span class="tag__label">Sedang tren di komunitas global</span>
+                  <span class="tag__name">#MenggambarDigital</span>
+                </a>
+                <button type="button" class="icon-btn" aria-label="Opsi hashtag #MenggambarDigital">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+              </li>
+              <li class="tag">
+                <a class="tag__link" href="#">
+                  <span class="tag__label">Sedang tren di Unica</span>
+                  <span class="tag__name">#KolaborasiCheers</span>
+                </a>
+                <button type="button" class="icon-btn" aria-label="Opsi hashtag #KolaborasiCheers">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+              </li>
+              <li class="tag">
+                <a class="tag__link" href="#">
+                  <span class="tag__label">Sedang tren hari ini</span>
+                  <span class="tag__name">#GrabUrCanvas</span>
+                </a>
+                <button type="button" class="icon-btn" aria-label="Opsi hashtag #GrabUrCanvas">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+              </li>
+              <li class="tag">
+                <a class="tag__link" href="#">
+                  <span class="tag__label">Tren populer</span>
+                  <span class="tag__name">#1Day1Art</span>
+                </a>
+                <button type="button" class="icon-btn" aria-label="Opsi hashtag #1Day1Art">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.6" />
+                    <circle cx="12" cy="12" r="1.6" />
+                    <circle cx="12" cy="19" r="1.6" />
+                  </svg>
+                </button>
+              </li>
+            </ul>
+
+            <p class="empty" id="kosongHashtag" hidden>Hashtag tidak ditemukan.</p>
+          </aside>
+        </div>
+      </main>
     </div>
-  </main>
-</div>
 
-<script src="community-page.js"></script>
-</body>
+    <script src="community-page.js"></script>
+  </body>
 </html>
