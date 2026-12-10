@@ -1,6 +1,3 @@
-// Menyesuaikan tautan profil & warna avatar dengan peran yang dipilih
-// di halaman choose-role (disimpan di localStorage oleh minat.js).
-// Tanpa peran tersimpan, tampilan default (kreator) dipakai.
 let peran = null;
 try {
   peran = localStorage.getItem("selasarRole");
